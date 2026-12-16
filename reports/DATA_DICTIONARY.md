@@ -1,4 +1,4 @@
-# MedStrat AI — Data Dictionary (v0.2, real data)
+# MedStrat AI — Data Dictionary (v0.3, real data)
 
 ## Real sources
 

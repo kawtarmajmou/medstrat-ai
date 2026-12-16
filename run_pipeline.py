@@ -1,4 +1,4 @@
-"""MedStrat AI v0.2 pipeline — REAL market data.
+"""MedStrat AI v0.3 pipeline — REAL market data.
 
 Regional intelligence from HCP RGPH 2024 census (1,503 communes -> 12
 regions), national health indicators from World Bank WDI/WHO snapshot, and
@@ -165,7 +165,7 @@ the source publishes no regional breakdown, so none is invented here.</p></div>
 {mc['probability_profitable_pct']:.0f}% of simulated months profitable. Prices/costs are
 illustrative defaults — replace with local quotes before any decision.</p></div>
 </div>
-<p class="note" style="margin-top:16px">MedStrat AI v0.2 · Created by Kawtar Majmou ·
+<p class="note" style="margin-top:16px">MedStrat AI v0.3 · Created by Kawtar Majmou ·
 Sources: HCP RGPH 2024 (CC BY 4.0), World Bank WDI/WHO (CC BY 4.0){fac_src}.
 Decision support only — not an investment guarantee.</p>
 </main></div></body></html>"""
@@ -199,7 +199,7 @@ def main():
     ops.to_csv(data / "operations_plans.csv", index=False)
 
     metrics = {
-        "project": "MedStrat AI v0.2",
+        "project": "MedStrat AI v0.3",
         "data_status": "real_market_data_plus_illustrative_business_assumptions",
         "sources": ["HCP RGPH 2024 census via 1,503-commune table (CC BY 4.0)",
                     "HCP RGPH 2014 regional populations",

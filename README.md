@@ -46,6 +46,12 @@ Entrepreneurship · Applied AI
 - **Rank stability:** Casablanca-Settat stays #1 under ±50% weight
   perturbations; Fès-Meknès ranges #2–#6 (`data/weight_sensitivity_real.csv`).
 
+## Figures (generated from the real data)
+
+![Healthcare need vs commercial viability](reports/figures/need_vs_commercial.svg)
+
+![Regional rank stability](reports/figures/rank_stability.svg)
+
 ## Opportunity score (transparent)
 
 Components (min-max normalised real indicators): market size 25% · need 25% ·

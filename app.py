@@ -1,4 +1,4 @@
-"""MedStrat AI v0.2 — Streamlit application (real market data).
+"""MedStrat AI v0.3 — Streamlit application (real market data).
 
 Run:  streamlit run app.py
 Market data: HCP RGPH 2024 census, data.gov.ma MSPS facility lists 2025,

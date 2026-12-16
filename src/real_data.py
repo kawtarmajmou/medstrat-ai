@@ -1,4 +1,4 @@
-"""MedStrat AI v0.2 — REAL data layer.
+"""MedStrat AI v0.3 — REAL data layer.
 
 Regional market intelligence computed from official HCP RGPH 2024 census
 indicators (1,503 communes, CC BY 4.0), aggregated to Morocco's 12 regions,

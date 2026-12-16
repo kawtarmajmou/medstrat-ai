@@ -1,4 +1,4 @@
-"""Fetch REAL public data for MedStrat AI v0.2.
+"""Fetch REAL public data for MedStrat AI v0.3.
 
 Sources (all open, with attribution recorded in reports/DATA_DICTIONARY.md):
   1. World Bank World Development Indicators API (CC BY 4.0) — Morocco series.
