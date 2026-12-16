@@ -31,6 +31,11 @@ Example: Oriental scores need 80.8 but commercial viability 32.3 — high
 social need does not imply a profitable private clinic. Casablanca-Settat
 leads commercially (70.0) with need 69.3.
 
+The healthcare need score is itself a **proxy estimate**, not measured
+clinical need: few public facilities per 100k suggests a supply gap, but
+does not by itself prove unmet demand (private provision, referral
+patterns and actual utilisation are not observed in these datasets).
+
 ## Weight sensitivity
 Each weight is perturbed ±50% (renormalised) in
 `data/weight_sensitivity_real.csv`. Casablanca-Settat stays rank 1 under

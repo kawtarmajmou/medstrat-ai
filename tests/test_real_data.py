@@ -70,3 +70,23 @@ def test_weight_sensitivity_rank_stability():
     casa = w[w.region_name == "Casablanca-Settat"].iloc[0]
     assert casa.rank_base == 1 and casa.rank_max == 1  # stable leader
     assert (w.rank_range >= 0).all() and len(w) == 12
+
+
+def test_weight_sensitivity_valid_ranks():
+    """Every perturbation must produce a valid 1..12 ranking permutation,
+    and rank_min/max/range must be recomputed correctly from those ranks."""
+    from src.real_data import (aggregate_regions, load_facilities_datagovma,
+                               weight_sensitivity_real)
+    w = weight_sensitivity_real(aggregate_regions(), load_facilities_datagovma())
+    rank_cols = [c for c in w.columns
+                 if c.startswith("rank_") and c not in ("rank_min", "rank_max", "rank_range")]
+    assert len(rank_cols) == 13  # base + 6 weights x low/high
+    for col in rank_cols:
+        assert sorted(w[col]) == list(range(1, 13)), col
+    recomputed_min = w[rank_cols].min(axis=1)
+    recomputed_max = w[rank_cols].max(axis=1)
+    assert (w.rank_min == recomputed_min).all()
+    assert (w.rank_max == recomputed_max).all()
+    assert (w.rank_range == recomputed_max - recomputed_min).all()
+    # At least one region must actually move: sensitivity is not decorative.
+    assert w.rank_range.max() >= 2
