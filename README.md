@@ -80,7 +80,7 @@ conditions) are always reported separately — see `reports/METHODOLOGY.md`.
 pip install -r requirements.txt
 python run_pipeline.py     # regenerates data/, metrics, HTML dashboard
 streamlit run app.py       # interactive app
-pytest tests -q            # 16 tests, incl. official census total
+pytest tests -q            # 23 tests, incl. official census total
 ```
 
 No installation needed to view results: open `reports/medstrat_dashboard.html`.
