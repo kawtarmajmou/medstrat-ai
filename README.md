@@ -1,4 +1,13 @@
-# MedStrat AI
+<p align="center"><img src="reports/figures/banner.svg" alt="MedStrat AI — Data-Driven Healthcare Business Intelligence & Strategy Platform" width="100%"></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3.11+-102A43?style=flat-square&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Streamlit-App-168C88?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+<img src="https://img.shields.io/badge/Data-HCP%20RGPH%202024-102A43?style=flat-square" alt="HCP census">
+<img src="https://img.shields.io/badge/Data-data.gov.ma%20MSPS%202025-168C88?style=flat-square" alt="data.gov.ma">
+<img src="https://img.shields.io/badge/Tests-23%20passing-168C88?style=flat-square" alt="Tests">
+<img src="https://img.shields.io/badge/Version-0.3-102A43?style=flat-square" alt="Version 0.3">
+</p>
 
 **Data-Driven Healthcare Business Intelligence & Strategy Platform** — Morocco, real open data.
 
@@ -23,7 +32,18 @@ financial modelling and simulation — no trained ML model or LLM is claimed
 > real; the profit figures are scenarios, not market facts or investment advice.
 
 **Positioning:** Business Analytics · Digital Transformation · Healthcare Innovation ·
-Entrepreneurship · Applied AI
+Entrepreneurship
+
+## Why this project stands out
+
+| Strength | Evidence |
+|---|---|
+| Real Moroccan data, not demo data | Census total verified to the person: **36,828,330** |
+| Need ≠ commercial opportunity | Oriental need **80.8** vs viability **32.3** — reported separately |
+| Rank stability tested | Casablanca-Settat **#1 under every ±50% weight change** |
+| Decision, not dashboards | Idea → region → evidence → feasibility → stress test → **strategy report** |
+| Honest finance | Every assumption sourced, labelled, editable; downside stress tests included |
+| Verified | **23 tests**, 72/72 region × business reports generated |
 
 ## Real findings
 
@@ -63,6 +83,21 @@ at ±50%. Change them in `src/real_data.py` (`REAL_WEIGHTS`).
 Healthcare need (60% need + 40% public supply gap) and commercial viability
 (35% market + 30% socioeconomic capacity + 20% growth + 15% living
 conditions) are always reported separately — see `reports/METHODOLOGY.md`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[HCP RGPH 2024 census] --> D[real_data.py<br/>regional indicators]
+    B[data.gov.ma MSPS 2025<br/>facility lists] --> D
+    C[World Bank / WHO<br/>national snapshot] --> D
+    D --> E[Opportunity, need &<br/>commercial viability scores]
+    E --> G[report.py<br/>strategy report]
+    F[medstrat_core.py<br/>feasibility · Monte Carlo · stress test] --> G
+    G --> H[Streamlit decision workflow]
+    G --> I[Website idea analyser]
+    E --> J[HTML dashboard + CSV exports]
+```
 
 ## Modules
 
