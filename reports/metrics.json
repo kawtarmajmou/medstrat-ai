@@ -1,0 +1,117 @@
+{
+  "project": "MedStrat AI v0.2",
+  "data_status": "real_market_data_plus_illustrative_business_assumptions",
+  "sources": [
+    "HCP RGPH 2024 census via 1,503-commune table (CC BY 4.0)",
+    "HCP RGPH 2014 regional populations",
+    "World Bank WDI / WHO national snapshot (CC BY 4.0)",
+    "data.gov.ma MSPS facility lists end-2025 (ODbL)"
+  ],
+  "population_2024_total": 36828330,
+  "communes": 1503,
+  "top_region": {
+    "name": "Casablanca-Settat",
+    "opportunity_score": 67.62
+  },
+  "ranking": [
+    {
+      "region_name": "Casablanca-Settat",
+      "opportunity_score": 67.62,
+      "population_2024": 7688967
+    },
+    {
+      "region_name": "Rabat-Salé-Kénitra",
+      "opportunity_score": 63.33,
+      "population_2024": 5132639
+    },
+    {
+      "region_name": "Tanger-Tétouan-Al Hoceima",
+      "opportunity_score": 62.21,
+      "population_2024": 4030222
+    },
+    {
+      "region_name": "Fès-Meknès",
+      "opportunity_score": 60.56,
+      "population_2024": 4467911
+    },
+    {
+      "region_name": "Marrakech-Safi",
+      "opportunity_score": 60.05,
+      "population_2024": 4892393
+    },
+    {
+      "region_name": "Souss-Massa",
+      "opportunity_score": 56.4,
+      "population_2024": 3020431
+    },
+    {
+      "region_name": "Oriental",
+      "opportunity_score": 51.33,
+      "population_2024": 2294665
+    },
+    {
+      "region_name": "Béni Mellal-Khénifra",
+      "opportunity_score": 50.78,
+      "population_2024": 2525801
+    },
+    {
+      "region_name": "Drâa-Tafilalet",
+      "opportunity_score": 48.54,
+      "population_2024": 1655623
+    },
+    {
+      "region_name": "Dakhla-Oued Ed-Dahab",
+      "opportunity_score": 44.19,
+      "population_2024": 219965
+    },
+    {
+      "region_name": "Laâyoune-Sakia El Hamra",
+      "opportunity_score": 44.04,
+      "population_2024": 451028
+    },
+    {
+      "region_name": "Guelmim-Oued Noun",
+      "opportunity_score": 30.93,
+      "population_2024": 448685
+    }
+  ],
+  "facilities": {
+    "total": 3432,
+    "source": "data.gov.ma MSPS 2025 lists (ODbL)"
+  },
+  "example_business": "Diagnostic laboratory",
+  "example_feasibility": {
+    "business_type": "Diagnostic laboratory",
+    "services_per_month": 1150.0,
+    "monthly_revenue_mad": 368000.0,
+    "monthly_fixed_costs_mad": 155000.0,
+    "monthly_variable_costs_mad": 161000.0,
+    "monthly_operating_profit_mad": 52000.0,
+    "operating_margin_pct": 14.13,
+    "break_even_services_per_month": 861.11,
+    "annual_operating_profit_mad": 624000.0,
+    "roi_pct": 34.67,
+    "payback_months": 34.6
+  },
+  "monte_carlo": {
+    "simulations": 5000,
+    "mean_monthly_profit_mad": 53212.61,
+    "median_monthly_profit_mad": 50735.4,
+    "p10_monthly_profit_mad": -18035.02,
+    "p90_monthly_profit_mad": 128017.83,
+    "probability_profitable_pct": 82.0
+  },
+  "best_operations_plan": {
+    "staff_fte": 7.0,
+    "rooms": 3.0,
+    "hours_per_day": 10.0,
+    "capacity_services": 1312.0,
+    "served_services": 1150.0,
+    "utilisation_pct": 87.6,
+    "monthly_fixed_costs_mad": 136622.22,
+    "monthly_operating_profit_mad": 70377.78
+  },
+  "private_infrastructure_total_2025": 36342,
+  "private_rows": "<tr><td>Cliniques</td><td>475</td></tr><tr><td>Cabinet de chirurgie dentaire</td><td>6,552</td></tr><tr><td>Cabinets de consultation médicale</td><td>15,399</td></tr><tr><td>Cabinet de radiologie</td><td>386</td></tr><tr><td>Centre d'hémodialyse</td><td>300</td></tr><tr><td>Centre de kinésithérapie</td><td>1,093</td></tr><tr><td>Laboratoire d'analyses</td><td>859</td></tr><tr><td>Officines de pharmacie</td><td>10,596</td></tr><tr><td>Infirmeries</td><td>682</td></tr>",
+  "private_total": 36342
+}

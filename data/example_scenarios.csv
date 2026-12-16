@@ -1,0 +1,4 @@
+scenario,business_type,services_per_month,monthly_revenue_mad,monthly_fixed_costs_mad,monthly_variable_costs_mad,monthly_operating_profit_mad,operating_margin_pct,break_even_services_per_month,annual_operating_profit_mad,roi_pct,payback_months
+Conservative,Diagnostic laboratory,805.0,244720.0,170500.0,112700.0,-38480.0,-15.72,1039.63,-461760.0,-25.65,
+Expected,Diagnostic laboratory,1150.0,368000.0,155000.0,161000.0,52000.0,14.13,861.11,624000.0,34.67,34.6
+Optimistic,Diagnostic laboratory,1437.5,483000.0,150350.0,201250.0,131400.0,27.2,767.09,1576800.0,87.6,13.7

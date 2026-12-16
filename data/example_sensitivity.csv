@@ -1,0 +1,4 @@
+driver,profit_low_mad,profit_high_mad,swing_mad,base_profit_mad
+Average price,-21600.0,125600.0,147200.0,52000.0
+Service volume,10600.0,93400.0,82800.0,52000.0
+Fixed costs,21000.0,83000.0,62000.0,52000.0

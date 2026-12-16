@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="MedStrat AI is an AI-powered healthcare business strategy and innovation platform that helps healthcare entrepreneurs, startups and organisations turn healthcare challenges into sustainable business strategies, grounded in real Moroccan open data.">
+<link rel="icon" href="data:,">
+<title>MedStrat AI — AI-Powered Healthcare Business Strategy &amp; Innovation Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#102A43; --navy-2:#0B1F33; --teal:#168C88; --teal-dark:#0F6E6A; --teal-soft:#E3F2F1;
+  --bg:#F7F9FA; --grey:#E9EEF2; --charcoal:#243746; --muted:#5B6B7A; --line:#DCE4EA;
+  --white:#fff; --amber:#B7791F; --amber-bg:#FBF3E2; --red:#B42318; --red-bg:#FDECEA;
+  --green:#12755F; --green-bg:#E5F4EE;
+  --shadow:0 18px 45px rgba(16,42,67,.10),0 2px 8px rgba(16,42,67,.06);
+  --shadow-sm:0 4px 16px rgba(16,42,67,.07);
+  --radius:14px;
+  --font-heading:"Manrope",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-weight:400;color:var(--charcoal);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);font-weight:700;color:var(--navy);line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0;font-family:var(--font-body);font-weight:400}
+a{color:inherit}
+button,input,select,textarea{font-family:var(--font-body)}
+input,select,textarea{font-weight:400}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid rgba(22,140,136,.45);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:88px}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Manrope",sans-serif;font-weight:700;font-size:1.12rem;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+.logo small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);line-height:1.2}
+.logo-mark{width:40px;height:40px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none;color:#2FB3AD;font-family:"Manrope",sans-serif;font-weight:700;font-size:1.3rem;line-height:1}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--charcoal);padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--teal-dark);background:var(--teal-soft)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 20px;min-height:44px;font-family:var(--font-body);font-weight:600;font-size:.95rem;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:var(--grey)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;place-items:center}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 24px 18px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;align-items:center;min-height:46px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--grey)}
+.mobile-menu .btn{width:100%;margin-top:14px}
+
+/* ---------- Hero ---------- */
+.hero{background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:52px;align-items:center;padding:64px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-soft);border:1px solid #CBE7E5;padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.hero h1{font-size:clamp(2.15rem,4.4vw,3.35rem);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero-sub{font-size:1.13rem;color:var(--muted);margin:22px 0 30px;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:20px;font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.hero-note svg{flex:none;margin-top:3px}
+
+/* mini dashboard (hero visual) */
+.mini{font-family:var(--font-body);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.mini-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--grey);background:var(--bg)}
+.mini-head .dots{display:flex;gap:6px}
+.mini-head .dots i{width:10px;height:10px;border-radius:50%;background:#CBD6DF}
+.mini-head .dots i:first-child{background:var(--teal)}
+.mini-title{font-family:var(--font-body);font-weight:700;color:var(--navy);font-size:.92rem}
+.mini-badge{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.mini-body{display:grid;grid-template-columns:148px 1fr;min-height:340px}
+.mini-side{background:var(--navy);color:#B9C9D8;padding:18px 14px;font-size:.82rem}
+.mini-side .side-logo{color:#fff;font-family:var(--font-body);font-weight:700;font-size:.86rem;margin-bottom:18px;display:flex;gap:7px;align-items:center}
+.mini-side ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.mini-side li{padding:8px 10px;border-radius:8px;display:flex;gap:8px;align-items:center}
+.mini-side li.on{background:var(--teal);color:#fff;font-weight:700}
+.mini-main{padding:18px}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{border:1px solid var(--grey);border-radius:12px;padding:13px 14px;background:#fff}
+.kpi .k-label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-val{font-family:var(--font-body);font-weight:700;font-size:1.42rem;color:var(--navy);line-height:1.2}
+.kpi .k-sub{font-size:.76rem;color:var(--muted)}
+.kpi .k-sub b{color:var(--teal-dark)}
+.mini-chart{border:1px solid var(--grey);border-radius:12px;padding:15px}
+.mini-chart h4{font-family:var(--font-body);font-size:.88rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mini-chart h4 span{font-size:.74rem;color:var(--muted);font-weight:600;font-family:var(--font-body)}
+.bar-row{display:grid;grid-template-columns:118px 1fr 38px;gap:10px;align-items:center;font-size:.8rem;padding:4.5px 0}
+.bar-row .b-name{color:var(--charcoal);line-height:1.3}
+.bar-track{height:9px;background:var(--grey);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--teal)}
+.bar-fill.navy{background:var(--navy)}
+.bar-fill.pale{background:#9FC8C6}
+.bar-row .b-val{font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Source strip ---------- */
+.sources{background:var(--navy);color:#D7E3EE}
+.sources-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.source{padding:26px 26px 26px 0;border-right:1px solid rgba(255,255,255,.13)}
+.source+.source{padding-left:26px}
+.source:last-child{border-right:0}
+.source .s-val{font-family:"Manrope",sans-serif;font-weight:700;font-size:1.65rem;color:#fff;line-height:1.15}
+.source .s-lab{font-size:.9rem;margin-top:3px}
+.source .s-src{font-size:.76rem;color:#93A9BC;margin-top:6px;letter-spacing:.02em}
+
+/* ---------- Sections ---------- */
+.section{padding:88px 0}
+.section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:44rem;margin-bottom:48px}
+.sec-head .kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-head .kicker::after{content:"";height:1px;width:44px;background:var(--teal)}
+.sec-head h2{font-size:clamp(1.75rem,3.2vw,2.45rem);font-weight:700}
+.sec-head p{color:var(--muted);font-size:1.06rem;margin-top:16px}
+
+/* problem editorial */
+.problem-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.problem-intro{position:sticky;top:104px;align-self:start}
+.problem-intro h2{font-size:clamp(1.75rem,3vw,2.35rem);font-weight:700}
+.problem-intro p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+.problem-intro .callout{margin-top:28px;background:var(--teal-soft);border:1px solid #CBE7E5;border-radius:var(--radius);padding:20px}
+.problem-intro .callout b{color:var(--navy);font-family:"Manrope",sans-serif}
+.problem-intro .callout p{margin-top:6px;font-size:.95rem;color:var(--charcoal)}
+.challenge{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.challenge:last-child{border-bottom:1px solid var(--line)}
+.challenge .num{font-family:"Manrope",sans-serif;font-weight:700;font-size:1.05rem;color:var(--teal);padding-top:3px}
+.challenge h3{font-size:1.18rem;margin-bottom:7px}
+.challenge p{color:var(--muted);max-width:38rem}
+
+/* platform features */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.feature{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:28px 4px;border-top:1px solid var(--line)}
+.feature .f-icon{width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.feature:nth-child(even) .f-icon{background:var(--teal)}
+.feature h3{font-size:1.13rem;margin-bottom:7px}
+.feature p{color:var(--muted);font-size:.97rem}
+.feature .f-tag{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-dark)}
+
+/* solutions */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sol{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
+.sol .sol-who{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:12px}
+.sol h3{font-size:1.25rem;margin-bottom:12px}
+.sol p{color:var(--muted);font-size:.97rem}
+.sol ul{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--grey);display:grid;gap:9px;font-size:.93rem}
+.sol li{display:flex;gap:9px;align-items:flex-start}
+.sol li svg{flex:none;margin-top:4px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:var(--grey)}
+.step{position:relative;padding-top:0}
+.step .step-num{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--teal);color:var(--navy);font-family:"Manrope",sans-serif;font-weight:700;display:grid;place-items:center;font-size:1.02rem;position:relative;z-index:1;margin-bottom:20px}
+.step:first-child .step-num{background:var(--navy);border-color:var(--navy);color:#fff}
+.step h3{font-size:1.08rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<style>
+/* ---------- Dashboard ---------- */
+.dash-shell{font-family:var(--font-body);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.dash{display:grid;grid-template-columns:216px 1fr}
+.dash-side{background:var(--navy);color:#B9C9D8;padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.dash-side .side-logo{color:#fff;font-family:var(--font-body);font-weight:700;display:flex;gap:9px;align-items:center;padding:2px 10px 20px;font-size:.98rem}
+.dash-side .side-logo small{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#7FD1CD;font-weight:700}
+.dash-tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#B9C9D8;font-family:var(--font-body);font-weight:600;font-size:.92rem;padding:11px 12px;min-height:44px;border-radius:9px}
+.dash-tab:hover{background:rgba(255,255,255,.07);color:#fff}
+.dash-tab.on{background:var(--teal);color:#fff}
+.dash-side .side-foot{margin-top:auto;padding:16px 12px 4px;border-top:1px solid rgba(255,255,255,.14);font-size:.78rem;color:#93A9BC;line-height:1.55}
+.dash-side .side-foot b{color:#D7E3EE;display:block;font-size:.82rem}
+.dash-main{padding:26px 28px 30px;background:var(--bg);min-width:0}
+.dash-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px}
+.dash-top h3{font-family:var(--font-body);font-size:1.35rem}
+.dash-top p{color:var(--muted);font-size:.9rem;margin-top:2px}
+.dash-top .dash-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:.85rem;font-weight:600;color:var(--charcoal);min-height:40px}
+.chip b{color:var(--navy)}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.dash-kpis .kpi{padding:16px}
+.dash-kpis .k-val{font-size:1.55rem}
+.dash-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.panel{background:#fff;border:1px solid var(--grey);border-radius:14px;padding:20px;min-width:0}
+.panel h4{font-family:var(--font-body);font-size:1rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.panel h4 span{font-size:.76rem;color:var(--muted);font-weight:600;font-family:var(--font-body);white-space:nowrap}
+.panel .panel-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.region-btn{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;width:100%;background:transparent;border:0;border-radius:8px;padding:6px 8px;min-height:38px;text-align:left;font-family:var(--font-body);font-weight:400;font-size:.86rem}
+.region-btn:hover{background:var(--bg)}
+.region-btn.sel{background:var(--teal-soft)}
+.region-btn .b-name{color:var(--charcoal);line-height:1.3}
+.region-btn.sel .b-name{font-weight:700;color:var(--navy)}
+.region-btn .b-val{font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.region-detail{margin-top:16px;background:var(--navy);color:#D7E3EE;border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center}
+.region-detail .rd-score{font-family:var(--font-body);font-weight:700;font-size:2.3rem;color:#fff;line-height:1}
+.region-detail .rd-score small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#7FD1CD;margin-top:5px}
+.region-detail h5{margin:0;font-family:var(--font-body);font-weight:700;color:#fff;font-size:1.02rem}
+.region-detail p{font-size:.88rem;margin-top:4px}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{flex:none}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem;flex:1;min-width:180px}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend i{width:11px;height:11px;border-radius:3px;flex:none}
+.legend .l-val{margin-left:auto;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.insight{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--grey)}
+.insight:first-of-type{border-top:0;padding-top:4px}
+.insight .i-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none}
+.insight h5{margin:0;font-family:var(--font-body);font-weight:700;font-size:.93rem;color:var(--navy)}
+.insight p{font-size:.87rem;color:var(--muted);margin-top:2px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--grey);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.strong{font-weight:700;color:var(--navy)}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.pill.teal{background:var(--teal-soft);color:var(--teal-dark)}
+.pill.amber{background:var(--amber-bg);color:var(--amber)}
+.pill.grey{background:var(--grey);color:var(--charcoal)}
+.dash-foot{margin-top:16px;font-size:.8rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.dash-foot svg{flex:none;margin-top:2px}
+[hidden]{display:none!important}
+
+/* ---------- Analyser ---------- */
+.analyser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:30px}
+.card h3{font-size:1.3rem;margin-bottom:8px}
+.card .card-sub{color:var(--muted);font-size:.95rem;margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:7px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.8rem}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;background:#fff;color:var(--charcoal)}
+.field textarea{min-height:118px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);outline:3px solid rgba(22,140,136,.22)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
+.field .err{display:none;color:var(--red);font-size:.83rem;margin-top:6px;font-weight:600}
+.field.invalid .err{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.assump-note{background:var(--amber-bg);border:1px solid #EFDFBB;border-radius:11px;padding:14px 16px;font-size:.87rem;color:#6B5312;margin:4px 0 20px;display:flex;gap:10px}
+.assump-note svg{flex:none;margin-top:2px}
+.btn-block{width:100%}
+.spinner{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
+.state-empty,.state-error,.state-loading{border:1.5px dashed var(--line);border-radius:18px;padding:48px 34px;text-align:center;background:#fff}
+.state-empty .state-icon,.state-error .state-icon{width:58px;height:58px;border-radius:16px;background:var(--teal-soft);display:grid;place-items:center;margin:0 auto 18px}
+.state-error{border-color:#F3C6C2;background:#FFF9F8}
+.state-error .state-icon{background:var(--red-bg)}
+.state-empty h3,.state-error h3,.state-loading h3{font-size:1.22rem;margin-bottom:9px}
+.state-empty p,.state-error p,.state-loading p{color:var(--muted);max-width:26rem;margin:0 auto}
+.skeleton{display:grid;gap:12px;max-width:30rem;margin:26px auto 0}
+.skeleton i{display:block;height:16px;border-radius:6px;background:linear-gradient(90deg,var(--grey),#F2F5F7,var(--grey));background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.result-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.result-head h3{font-size:1.35rem}
+.result-head p{color:var(--muted);font-size:.92rem;margin-top:3px}
+.verdict{font-family:"Manrope",sans-serif;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.verdict.strong{background:var(--green-bg);color:var(--green)}
+.verdict.promising{background:var(--teal-soft);color:var(--teal-dark)}
+.verdict.cautious{background:var(--amber-bg);color:var(--amber)}
+.verdict.weak{background:var(--red-bg);color:var(--red)}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.score-box{border:1px solid var(--grey);border-radius:14px;padding:18px;text-align:center}
+.score-box.combined{background:var(--navy);border-color:var(--navy)}
+.score-box .sc-val{font-family:"Manrope",sans-serif;font-weight:700;font-size:2.15rem;color:var(--navy);line-height:1.1}
+.score-box.combined .sc-val{color:#fff}
+.score-box .sc-lab{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.score-box.combined .sc-lab{color:#7FD1CD}
+.score-box .sc-note{font-size:.8rem;color:var(--muted);margin-top:6px}
+.score-box.combined .sc-note{color:#B9C9D8}
+.meter{height:8px;background:var(--grey);border-radius:99px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .6s ease}
+.score-box.combined .meter{background:rgba(255,255,255,.18)}
+.score-box.combined .meter i{background:#2FB3AD}
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.fin{border-top:3px solid var(--grey);padding:14px 2px 0}
+.fin.hl{border-top-color:var(--teal)}
+.fin .f-lab{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fin .f-val{font-family:"Manrope",sans-serif;font-weight:700;font-size:1.28rem;color:var(--navy);margin-top:3px;font-variant-numeric:tabular-nums}
+.fin .f-sub{font-size:.8rem;color:var(--muted)}
+.result h4{font-size:1.05rem;margin:24px 0 12px}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.recs li{display:flex;gap:11px;font-size:.95rem;align-items:flex-start}
+.recs svg{flex:none;margin-top:4px}
+.method{background:var(--bg);border:1px solid var(--grey);border-radius:12px;padding:16px 18px;font-size:.86rem;color:var(--muted);margin-top:24px}
+.method b{color:var(--navy)}
+
+/* ---------- About / contact / CTA / footer ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.about-grid h2{font-size:clamp(1.75rem,3vw,2.35rem);font-weight:700}
+.about-grid .lead{font-size:1.12rem;color:var(--charcoal);margin-top:20px}
+.about-grid p.body{color:var(--muted);margin-top:16px}
+.creator{background:var(--navy);color:#D7E3EE;border-radius:18px;padding:32px}
+.creator .c-role{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FD1CD;margin-bottom:12px}
+.creator h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.creator p{font-size:.95rem}
+.creator ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:10px;font-size:.92rem}
+.creator a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.creator a:hover{border-bottom-color:#2FB3AD}
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.contact-info h2{font-size:clamp(1.75rem,3vw,2.35rem);font-weight:700}
+.contact-info>p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+.contact-lines{margin-top:30px;display:grid;gap:0}
+.contact-line{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:flex-start}
+.contact-line:last-child{border-bottom:1px solid var(--line)}
+.contact-line .cl-icon{width:40px;height:40px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;flex:none}
+.contact-line b{display:block;color:var(--navy);font-family:"Manrope",sans-serif;font-size:.95rem}
+.contact-line a,.contact-line span{color:var(--muted);font-size:.94rem;text-decoration:none}
+.contact-line a:hover{color:var(--teal-dark);text-decoration:underline}
+.form-ok{background:var(--green-bg);border:1px solid #BFE3D2;border-radius:12px;padding:18px 20px;margin-top:20px}
+.form-ok b{color:var(--green);font-family:"Manrope",sans-serif}
+.form-ok p{font-size:.92rem;margin:6px 0 14px}
+.cta{background:var(--navy);color:#D7E3EE;text-align:center;padding:88px 0}
+.cta h2{color:#fff;font-size:clamp(2rem,4vw,3rem);font-weight:700}
+.cta p{font-size:1.12rem;margin:18px auto 32px;max-width:36rem}
+footer{background:var(--navy-2);color:#A9BCCB;padding:64px 0 0}
+.foot-grid{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.3fr));gap:44px;padding-bottom:48px}
+.foot-brand .logo{color:#fff}
+.foot-brand p{font-size:.93rem;margin-top:16px;max-width:22rem}
+footer h4{color:#fff;font-size:.92rem;margin-bottom:16px;letter-spacing:.02em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a{text-decoration:none;font-size:.93rem;display:inline-flex;align-items:center;min-height:36px;padding:4px 0}
+footer ul a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.85rem;justify-content:space-between}
+
+/* ---------- Auth modal ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(11,31,51,.58);z-index:100;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}
+.modal{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:34px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.modal h3{font-size:1.45rem}
+.modal .modal-sub{color:var(--muted);font-size:.93rem;margin-bottom:22px}
+.modal-close{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;flex:none}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--grey);border-radius:11px;padding:4px;margin-bottom:24px}
+.auth-tabs button{border:0;background:transparent;border-radius:8px;padding:10px;min-height:42px;font-family:var(--font-body);font-weight:600;color:var(--muted)}
+.auth-tabs button.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.demo-note{background:var(--amber-bg);border:1px solid #EFDFBB;border-radius:11px;padding:13px 15px;font-size:.86rem;color:#6B5312;margin-bottom:20px}
+.auth-ok{background:var(--green-bg);border:1px solid #BFE3D2;border-radius:12px;padding:18px;text-align:center}
+.auth-ok b{color:var(--green);font-family:"Manrope",sans-serif;display:block;font-size:1.05rem;margin-bottom:6px}
+.auth-ok p{font-size:.92rem;color:var(--charcoal)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .burger{display:grid}
+  .nav-cta .btn-ghost{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:44px;padding:48px 0 56px}
+  .problem-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .problem-intro{position:static}
+  .dash{grid-template-columns:1fr}
+  .dash-side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:16px}
+  .dash-side .side-logo{padding:0 10px 0 2px}
+  .dash-tab{width:auto}
+  .dash-side .side-foot{display:none}
+  .analyser{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .section{padding:60px 0}
+  .sources-grid{grid-template-columns:1fr 1fr}
+  .source{padding:22px 18px 22px 0}
+  .source+.source{padding-left:18px}
+  .source:nth-child(3){border-right:1px solid rgba(255,255,255,.13);padding-left:0}
+  .source:nth-child(2){border-right:0}
+  .features{grid-template-columns:1fr}
+  .sol-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .steps::before{display:none}
+  .dash-kpis{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .dash-main{padding:20px 16px 24px}
+  .score-grid,.fin-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .mini-body{grid-template-columns:1fr}
+  .mini-side{display:none}
+  .card{padding:24px 20px}
+}
+@media (max-width:540px){
+  .wrap{padding:0 18px}
+  .nav-cta .btn-primary{display:none}
+  .hero-actions .btn{width:100%}
+  .mini-kpis{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 36px}
+  .region-btn{grid-template-columns:108px 1fr 38px}
+  .field-row{grid-template-columns:1fr}
+  .score-grid,.fin-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .challenge{grid-template-columns:44px 1fr;gap:14px}
+  .region-detail{grid-template-columns:1fr}
+  .dash-kpis{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .modal{padding:26px 20px}
+  .panel h4{flex-wrap:wrap}
+  .panel h4 span{white-space:normal}
+  .table-wrap{overflow-x:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--grey);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+  td{border-bottom:1px solid var(--grey);padding:8px 2px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sources-grid{grid-template-columns:1fr}
+  .source{border-right:0;border-bottom:1px solid rgba(255,255,255,.13);padding:20px 0}
+  .source+.source{padding-left:0}
+  .source:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#home" aria-label="MedStrat AI home">
+      <span class="logo-mark" aria-hidden="true">M</span>
+      <span>MedStrat AI<small>Healthcare Strategy</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#platform">Platform</a><a href="#solutions">Solutions</a>
+      <a href="#how">How It Works</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" type="button" data-auth="login">Sign in</button>
+      <a class="btn btn-primary" href="#analyser">Get Started</a>
+      <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102A43" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#home">Home</a><a href="#platform">Platform</a><a href="#solutions">Solutions</a>
+    <a href="#how">How It Works</a><a href="#dashboard">Dashboard</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <button class="btn btn-ghost" type="button" data-auth="login" style="width:100%;margin-top:14px">Sign in</button>
+    <a class="btn btn-primary" href="#analyser">Get Started</a>
+  </nav>
+</header>
+
+<main id="home">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>Healthcare business intelligence</span>
+      <h1>Turning Healthcare Challenges Into <em>Business Opportunities.</em></h1>
+      <p class="hero-sub">An intelligent platform that helps healthcare entrepreneurs, startups, and organizations transform healthcare challenges into sustainable business strategies and innovative solutions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#platform">Explore the Platform
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#how">Discover How It Works</a>
+      </div>
+      <p class="hero-note">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Market figures on this page come from real Moroccan open data — HCP census, Ministry of Health lists and World Bank indicators — with sources labelled throughout.</span>
+      </p>
+    </div>
+    <div class="mini" role="img" aria-label="Preview of the MedStrat AI dashboard showing Morocco regional opportunity scores, with Casablanca-Settat ranked first at 67.6 out of 100">
+      <div class="mini-head">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mini-title">Market Intelligence — Morocco</span>
+        <span class="mini-badge">Real open data</span>
+      </div>
+      <div class="mini-body">
+        <div class="mini-side" aria-hidden="true">
+          <div class="side-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.5-6 4 11 2.5-5H21" stroke="#2FB3AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>MedStrat AI</div>
+          <ul>
+            <li class="on">Overview</li><li>Market Intelligence</li><li>Idea Validation</li>
+            <li>Financial Feasibility</li><li>Recommendations</li><li>Reports</li>
+          </ul>
+        </div>
+        <div class="mini-main">
+          <div class="mini-kpis">
+            <div class="kpi"><div class="k-label">Population</div><div class="k-val">36.83M</div><div class="k-sub">RGPH <b>2024 census</b></div></div>
+            <div class="kpi"><div class="k-label">Public facilities</div><div class="k-val">3,432</div><div class="k-sub">184 hospitals + 3,248 primary care</div></div>
+            <div class="kpi"><div class="k-label">Health spending</div><div class="k-val">6.06%</div><div class="k-sub">of GDP, <b>2023</b></div></div>
+          </div>
+          <div class="mini-chart">
+            <h4>Regional opportunity score <span>Top 5 of 12 regions · /100</span></h4>
+            <div class="bar-row"><span class="b-name">Casablanca-Settat</span><span class="bar-track"><span class="bar-fill" style="display:block;width:67.6%"></span></span><span class="b-val">67.6</span></div>
+            <div class="bar-row"><span class="b-name">Rabat-Salé-Kénitra</span><span class="bar-track"><span class="bar-fill navy" style="display:block;width:63.3%"></span></span><span class="b-val">63.3</span></div>
+            <div class="bar-row"><span class="b-name">Tanger-Tétouan-Al Hoceima</span><span class="bar-track"><span class="bar-fill" style="display:block;width:62.2%"></span></span><span class="b-val">62.2</span></div>
+            <div class="bar-row"><span class="b-name">Fès-Meknès</span><span class="bar-track"><span class="bar-fill navy" style="display:block;width:60.6%"></span></span><span class="b-val">60.6</span></div>
+            <div class="bar-row"><span class="b-name">Marrakech-Safi</span><span class="bar-track"><span class="bar-fill pale" style="display:block;width:60.1%"></span></span><span class="b-val">60.1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<div class="sources" aria-label="Data sources at a glance">
+  <div class="wrap sources-grid">
+    <div class="source"><div class="s-val">36,828,330</div><div class="s-lab">People counted across 1,503 communes</div><div class="s-src">HCP · RGPH 2024 census</div></div>
+    <div class="source"><div class="s-val">3,432</div><div class="s-lab">Public hospitals &amp; primary-care facilities</div><div class="s-src">data.gov.ma · Ministry of Health, end-2025</div></div>
+    <div class="source"><div class="s-val">36,342</div><div class="s-lab">Private health infrastructures nationally</div><div class="s-src">data.gov.ma · Ministry of Health, end-2025</div></div>
+    <div class="source"><div class="s-val">0.74 / 1,000</div><div class="s-lab">Physicians per 1,000 people</div><div class="s-src">World Bank / WHO · 2021</div></div>
+  </div>
+</div>
+
+<!-- ================= PROBLEM ================= -->
+<section class="section" id="problem">
+  <div class="wrap problem-grid">
+    <div class="problem-intro">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="kicker">The problem</p>
+        <h2>Good healthcare ideas fail on unanswered business questions.</h2>
+      </div>
+      <p>Demand for care is rarely the issue. Ventures stall because founders cannot see where the need is greatest, what already exists nearby, or whether the numbers hold up before they commit capital.</p>
+      <div class="callout">
+        <b>The opportunity, in one figure</b>
+        <p>Casablanca-Settat — Morocco's largest market — has the <b>lowest</b> public provision in the country: <b>5.6 public facilities per 100,000 people</b>, against 24.1 in Guelmim-Oued Noun. Gaps like this are where sustainable ventures start. <span style="color:var(--muted)">(data.gov.ma, MSPS end-2025; HCP RGPH 2024)</span></p>
+      </div>
+    </div>
+    <div>
+      <article class="challenge"><span class="num">01</span><div>
+        <h3>Identifying market opportunities</h3>
+        <p>Healthcare need is unevenly distributed. Without regional evidence, founders default to familiar cities instead of the places where unmet demand and purchasing power actually meet.</p></div></article>
+      <article class="challenge"><span class="num">02</span><div>
+        <h3>Understanding healthcare market needs</h3>
+        <p>Population growth, existing facilities and workforce density shape real demand. In Morocco, Dakhla-Oued Ed-Dahab grew 53.9% between 2014 and 2024 while Oriental shrank by 0.85% — two very different markets hiding behind one national average.</p></div></article>
+      <article class="challenge"><span class="num">03</span><div>
+        <h3>Evaluating business feasibility</h3>
+        <p>Rent, staffing, equipment and pricing assumptions are often guessed. A venture that cannot state its break-even volume cannot judge whether its plan is ambitious or impossible.</p></div></article>
+      <article class="challenge"><span class="num">04</span><div>
+        <h3>Developing sustainable business models</h3>
+        <p>A clinic, laboratory or telehealth service each earns money differently. The model has to fit local demand, referral patterns and payer behaviour — not a template copied from another market.</p></div></article>
+      <article class="challenge"><span class="num">05</span><div>
+        <h3>Making informed strategic decisions</h3>
+        <p>Investors and partners ask for evidence: market size, competition, margins, payback. MedStrat AI structures that evidence so decisions rest on data, not optimism.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM ================= -->
+<section class="section alt" id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">The platform</p>
+      <h2>From a first idea to a defensible strategy.</h2>
+      <p>Six connected capabilities take a healthcare concept through market evidence, feasibility testing and strategic planning — each step showing its data and its assumptions.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+        <div><h3>AI Market Intelligence</h3>
+        <p>Analyze healthcare markets, trends, competitors, and opportunities. All 12 Moroccan regions are ranked by a transparent opportunity score built from census, facility and health-system data.</p>
+        <span class="f-tag">Live in the dashboard below</span></div>
+      </article>
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <div><h3>Business Idea Validation</h3>
+        <p>Evaluate healthcare business concepts based on market demand, feasibility, and potential impact — combining the real regional score with your venture's own economics.</p>
+        <span class="f-tag">Try the analyser</span></div>
+      </article>
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></svg></span>
+        <div><h3>Business Model Development</h3>
+        <p>Generate structured business model recommendations and strategic frameworks, matched to six venture types from diagnostic laboratories to telehealth hubs.</p>
+        <span class="f-tag">Six venture models</span></div>
+      </article>
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span>
+        <div><h3>Financial Feasibility</h3>
+        <p>Estimate startup costs, revenue models, operating expenses, and financial sustainability — revenue, margin, break-even volume, ROI and payback from assumptions you control.</p>
+        <span class="f-tag">Editable assumptions</span></div>
+      </article>
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5 4-1z"/></svg></span>
+        <div><h3>Strategic Recommendations</h3>
+        <p>Provide actionable recommendations based on the analysis — where to locate, what to fix first, and which numbers must improve before investment.</p>
+        <span class="f-tag">Rule-based, explained</span></div>
+      </article>
+      <article class="feature">
+        <span class="f-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+        <div><h3>Innovation Insights</h3>
+        <p>Identify opportunities for digital transformation in healthcare — from telehealth coverage gaps to regions where private provision is still thin.</p>
+        <span class="f-tag">Grounded in open data</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTIONS ================= -->
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Solutions</p>
+      <h2>Built for the people building healthcare.</h2>
+      <p>Whether you are testing a first concept or planning a regional expansion, the workflow is the same: evidence first, then strategy.</p>
+    </div>
+    <div class="sol-grid">
+      <article class="sol">
+        <p class="sol-who">Entrepreneurs &amp; clinicians</p>
+        <h3>Test the idea before the lease</h3>
+        <p>Clinicians and founders use MedStrat AI to compare locations and venture types before committing savings or signing premises.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Regional opportunity ranking</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Break-even and payback estimates</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Clear go / rework verdict</li>
+        </ul>
+      </article>
+      <article class="sol">
+        <p class="sol-who">Startups &amp; investors</p>
+        <h3>Evidence investors can inspect</h3>
+        <p>Every score shows its inputs and sources. Assumptions are editable and labelled, so a pitch can separate market facts from founder estimates.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sourced market indicators</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Margin, ROI and sensitivity checks</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Structured strategy output</li>
+        </ul>
+      </article>
+      <article class="sol">
+        <p class="sol-who">Organisations &amp; programmes</p>
+        <h3>Plan provision where gaps are</h3>
+        <p>NGOs, clinic groups and public programmes can see where public provision is thinnest relative to population, and prioritise accordingly.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Facilities per 100,000 people</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Population growth signals</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Private-sector landscape</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2>Four steps from idea to strategy.</h2>
+      <p>The same process the interactive demonstration below follows — describe, analyze, evaluate, decide.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="step-num">01</div><h3>Describe your idea</h3>
+        <p>Choose a venture type and region, then set your investment, service volume, pricing and cost assumptions.</p></article>
+      <article class="step"><div class="step-num">02</div><h3>Analyze the market</h3>
+        <p>The platform reads real census, facility and health-system data to score the region and surface supply gaps.</p></article>
+      <article class="step"><div class="step-num">03</div><h3>Evaluate feasibility</h3>
+        <p>Revenue, margin, break-even, ROI and payback are computed from your assumptions and combined with the market score.</p></article>
+      <article class="step"><div class="step-num">04</div><h3>Receive your strategy</h3>
+        <p>A structured verdict with concrete recommendations: proceed, adjust pricing or volume, or reconsider the location.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="section" id="dashboard">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Dashboard preview</p>
+      <h2>The market, on one screen.</h2>
+      <p>A working preview of the MedStrat AI workspace, populated with the real Moroccan dataset behind the platform. Select any region to inspect it; switch views in the sidebar.</p>
+    </div>
+
+    <div class="dash-shell">
+      <div class="dash">
+        <aside class="dash-side" aria-label="Dashboard views">
+          <div class="side-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l2.5-6 4 11 2.5-5H21" stroke="#2FB3AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>MedStrat AI<small>Market workspace</small></span>
+          </div>
+          <button class="dash-tab on" type="button" data-view="overview" aria-pressed="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Overview</button>
+          <button class="dash-tab" type="button" data-view="market" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Market Intelligence</button>
+          <button class="dash-tab" type="button" data-view="supply" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M12 21v-6M9 11h6M12 8v6"/></svg>Supply &amp; Competition</button>
+          <button class="dash-tab" type="button" data-view="insights" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Innovation Insights</button>
+          <a class="dash-tab" href="#analyser" style="text-decoration:none">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>Validate an Idea</a>
+          <div class="side-foot"><b>Data as published</b>HCP RGPH 2024 · data.gov.ma MSPS end-2025 · World Bank / WHO</div>
+        </aside>
+
+        <div class="dash-main">
+          <div class="dash-top">
+            <div><h3 id="dashTitle">Morocco Healthcare Market Overview</h3>
+            <p>Regional opportunity, supply and health-system indicators</p></div>
+            <div class="dash-actions">
+              <span class="chip">Market&nbsp;<b>Morocco · 12 regions</b></span>
+              <span class="chip">Currency&nbsp;<b>MAD</b></span>
+            </div>
+          </div>
+
+          <div class="dash-kpis">
+            <div class="kpi"><div class="k-label">Population (2024)</div><div class="k-val">36.83M</div><div class="k-sub">1,503 communes · HCP census</div></div>
+            <div class="kpi"><div class="k-label">Public facilities</div><div class="k-val">3,432</div><div class="k-sub">184 hospitals · 3,248 primary care</div></div>
+            <div class="kpi"><div class="k-label">Private infrastructure</div><div class="k-val">36,342</div><div class="k-sub">Clinics, labs, pharmacies, cabinets</div></div>
+            <div class="kpi"><div class="k-label">UHC service coverage</div><div class="k-val">65<span style="font-size:.95rem;color:var(--muted)"> /100</span></div><div class="k-sub">World Bank / WHO · 2023</div></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel" data-panel="market">
+              <h4>Market opportunity by region <span>Score /100 · select a region</span></h4>
+              <p class="panel-sub">Transparent composite of market size, need, 2014–2024 growth, purchasing-power proxies and infrastructure.</p>
+              <div id="regionList" role="listbox" aria-label="Regions ranked by opportunity score"></div>
+              <div class="region-detail" id="regionDetail" aria-live="polite"></div>
+            </div>
+
+            <div style="display:grid;gap:16px;align-content:start">
+              <div class="panel" data-panel="supply">
+                <h4>Private health infrastructure <span>36,342 nationally</span></h4>
+                <p class="panel-sub">Composition of the private sector, Ministry of Health end-2025 list. No regional split is published, so none is estimated.</p>
+                <div class="donut-wrap">
+                  <svg class="donut" width="158" height="158" viewBox="0 0 180 180" role="img" aria-label="Donut chart: medical consultation cabinets 42 percent, pharmacies 29 percent, dental cabinets 18 percent, other categories 6.8 percent, laboratories 2.4 percent, clinics 1.3 percent">
+                    <circle cx="90" cy="90" r="70" fill="none" stroke="#E9EEF2" stroke-width="26"/>
+                    <g fill="none" stroke-width="26" transform="rotate(-90 90 90)">
+                      <circle cx="90" cy="90" r="70" stroke="#102A43" stroke-dasharray="184.4 255.4" stroke-dashoffset="0"/>
+                      <circle cx="90" cy="90" r="70" stroke="#168C88" stroke-dasharray="126.3 313.5" stroke-dashoffset="-186.4"/>
+                      <circle cx="90" cy="90" r="70" stroke="#5FA8A5" stroke-dasharray="77.3 362.5" stroke-dashoffset="-314.7"/>
+                      <circle cx="90" cy="90" r="70" stroke="#B9C9D8" stroke-dasharray="27.8 412" stroke-dashoffset="-394"/>
+                      <circle cx="90" cy="90" r="70" stroke="#D9A441" stroke-dasharray="8.6 431.2" stroke-dashoffset="-423.8"/>
+                      <circle cx="90" cy="90" r="70" stroke="#9FC8C6" stroke-dasharray="4.4 435.4" stroke-dashoffset="-434.2"/>
+                    </g>
+                    <text x="90" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="21" fill="#102A43">36,342</text>
+                    <text x="90" y="108" text-anchor="middle" font-size="10.5" fill="#5B6B7A">private facilities</text>
+                  </svg>
+                  <ul class="legend">
+                    <li><i style="background:#102A43"></i>Medical consultation cabinets<span class="l-val">15,399</span></li>
+                    <li><i style="background:#168C88"></i>Pharmacies<span class="l-val">10,596</span></li>
+                    <li><i style="background:#5FA8A5"></i>Dental cabinets<span class="l-val">6,552</span></li>
+                    <li><i style="background:#B9C9D8"></i>Other categories<span class="l-val">2,461</span></li>
+                    <li><i style="background:#D9A441"></i>Laboratories<span class="l-val">859</span></li>
+                    <li><i style="background:#9FC8C6"></i>Private clinics<span class="l-val">475</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="panel" data-panel="insights">
+                <h4>Strategic signals <span>What the data says</span></h4>
+                <p class="panel-sub">Findings drawn directly from the published sources — no modelled estimates.</p>
+                <div class="insight">
+                  <span class="i-icon" style="background:var(--amber-bg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>
+                  <div><h5>Supply gap in the largest markets</h5>
+                  <p>Public facilities per 100,000 people are lowest in Casablanca-Settat (5.6) and Rabat-Salé-Kénitra (6.1) — exactly where demand concentrates.</p></div>
+                </div>
+                <div class="insight">
+                  <span class="i-icon" style="background:var(--teal-soft)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span>
+                  <div><h5>Fastest growth in the south</h5>
+                  <p>Dakhla-Oued Ed-Dahab grew 53.9% between the 2014 and 2024 censuses; Oriental was the only region to shrink (−0.85%).</p></div>
+                </div>
+                <div class="insight">
+                  <span class="i-icon" style="background:var(--grey)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg></span>
+                  <div><h5>Workforce remains thin</h5>
+                  <p>0.74 physicians and 0.73 hospital beds per 1,000 people (World Bank / WHO) — capacity-building ventures address a structural shortage.</p></div>
+                </div>
+                <div class="insight">
+                  <span class="i-icon" style="background:var(--green-bg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12755F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                  <div><h5>Private sector carries access</h5>
+                  <p>36,342 private infrastructures against 3,432 public facilities: pharmacies and consultation cabinets are the front door of care.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" data-panel="market" style="grid-column:1/-1">
+              <h4>Regional ranking &amp; known supply indicators <span>Facilities per 100k where published</span></h4>
+              <p class="panel-sub">Only values present in the source extracts are shown; a dash means the figure is not in the published extract, not zero.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Rank</th><th scope="col">Region</th><th scope="col">Opportunity score</th><th scope="col">Band</th><th scope="col">Public facilities / 100k</th><th scope="col">Population growth 2014–2024</th></tr></thead>
+                  <tbody id="regionTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="dash-foot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>
+            <span>Sources: HCP RGPH 2024 census (1,503 communes, 12 regions) · data.gov.ma Ministry of Health facility lists, end-2025 · World Bank / WHO national indicators (health spending 6.06% of GDP in 2023; physicians 0.74/1,000 in 2021; beds 0.73/1,000 in 2023; UHC index 65 in 2023). Opportunity scores are the platform's transparent composite of these inputs.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANALYSER ================= -->
+<section class="section alt" id="analyser">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Interactive demonstration</p>
+      <h2>Validate a healthcare business idea.</h2>
+      <p>Describe a venture and run the analysis. The regional score is real published data; the financial assumptions start as clearly labelled illustrations that you can edit. This is a demonstration model, not investment advice.</p>
+    </div>
+
+    <div class="analyser">
+      <form class="card" id="ideaForm" novalidate>
+        <h3>Your venture</h3>
+        <p class="card-sub">Pick a model to load illustrative starting assumptions, then adjust them to your own estimates.</p>
+
+        <div class="field">
+          <label for="ideaName">Venture name <span class="hint">(optional)</span></label>
+          <input id="ideaName" type="text" placeholder="e.g. Atlas Diagnostic Laboratory" autocomplete="off">
+        </div>
+        <div class="field-row">
+          <div class="field" id="f-type">
+            <label for="bizType">Business type</label>
+            <select id="bizType">
+              <option value="lab">Diagnostic laboratory</option>
+              <option value="clinic">Multispecialty clinic</option>
+              <option value="dental">Dental centre</option>
+              <option value="physio">Physiotherapy centre</option>
+              <option value="telehealth">Telehealth hub</option>
+              <option value="imaging">Imaging centre</option>
+            </select>
+            <p class="err">Choose a business type.</p>
+          </div>
+          <div class="field" id="f-region">
+            <label for="region">Region</label>
+            <select id="region"></select>
+            <p class="err">Choose a region.</p>
+          </div>
+        </div>
+
+        <div class="assump-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>
+          <span><b>Illustrative assumptions.</b> Rent, salaries and prices are not published in open datasets, so the figures below are editable examples — replace them with your own local quotes before drawing conclusions.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="f-investment">
+            <label for="investment">Initial investment <span class="hint">(MAD)</span></label>
+            <input id="investment" type="number" min="1" step="any" inputmode="decimal">
+            <p class="err">Enter an investment above 0.</p>
+          </div>
+          <div class="field" id="f-services">
+            <label for="services">Services per month</label>
+            <input id="services" type="number" min="1" step="any" inputmode="decimal">
+            <p class="err">Enter expected monthly services above 0.</p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field" id="f-price">
+            <label for="price">Average price per service <span class="hint">(MAD)</span></label>
+            <input id="price" type="number" min="0" step="any" inputmode="decimal">
+            <p class="err">Price must be higher than the variable cost per service.</p>
+          </div>
+          <div class="field" id="f-varcost">
+            <label for="varCost">Variable cost per service <span class="hint">(MAD)</span></label>
+            <input id="varCost" type="number" min="0" step="any" inputmode="decimal">
+            <p class="err">Enter a variable cost of 0 or more.</p>
+          </div>
+        </div>
+        <div class="field" id="f-fixed">
+          <label for="fixed">Monthly fixed costs <span class="hint">(MAD — rent, salaries, utilities)</span></label>
+          <input id="fixed" type="number" min="0" step="any" inputmode="decimal">
+          <p class="err">Enter fixed costs of 0 or more.</p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="runBtn">
+          <span id="runLabel">Run Analysis</span>
+        </button>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center">Runs entirely in your browser. Nothing you enter is sent or stored.</p>
+      </form>
+
+      <div id="resultZone" aria-live="polite">
+        <div class="state-empty" id="stateEmpty">
+          <div class="state-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#0F6E6A" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>No analysis yet</h3>
+          <p>Your structured result will appear here: a combined opportunity score, the financial picture, and concrete recommendations. A diagnostic laboratory in Casablanca-Settat is pre-loaded as a starting example.</p>
+        </div>
+        <div class="state-loading" id="stateLoading" hidden>
+          <h3>Analyzing your venture…</h3>
+          <p>Scoring the region against published data and testing your assumptions.</p>
+          <div class="skeleton" aria-hidden="true"><i style="width:62%"></i><i style="width:88%"></i><i style="width:74%"></i><i style="width:48%"></i></div>
+        </div>
+        <div class="state-error" id="stateError" hidden>
+          <div class="state-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+          <h3>We could not run this analysis</h3>
+          <p id="errorText">Please review the highlighted fields and try again.</p>
+        </div>
+        <div class="card result" id="stateResult" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="kicker">About MedStrat AI</p>
+        <h2>Connecting healthcare innovation with business intelligence.</h2>
+      </div>
+      <p class="lead">Our mission is to support better decision-making and sustainable healthcare ventures — so that good clinical ideas become services that survive, grow, and reach the people who need them.</p>
+      <p class="body">MedStrat AI is built on real Moroccan open data: the HCP RGPH 2024 census covering 1,503 communes, Ministry of Health facility lists published on data.gov.ma, and World Bank / WHO health-system indicators. Where open data ends — rents, salaries, prices — the platform says so, and treats those figures as editable assumptions rather than facts.</p>
+      <p class="body">That honesty is the product. A founder, investor or programme manager should always be able to see which numbers are published evidence, which are their own estimates, and how the final score was assembled.</p>
+    </div>
+    <aside class="creator">
+      <p class="c-role">Created by</p>
+      <h3>Kawtar Majmou</h3>
+      <p>Software engineer and data analyst based in Fès, Morocco, working at the intersection of healthcare, data and digital transformation.</p>
+      <ul>
+        <li><a href="https://github.com/kawtarmajmou" target="_blank" rel="noopener">GitHub — github.com/kawtarmajmou</a></li>
+        <li><a href="https://www.linkedin.com/in/kawtar-majmou-064786204/" target="_blank" rel="noopener">LinkedIn — Kawtar Majmou</a></li>
+        <li><a href="https://kawtar-majmou.netlify.app" target="_blank" rel="noopener">Portfolio — kawtar-majmou.netlify.app</a></li>
+        <li><a href="mailto:majmoukawtar@gmail.com">majmoukawtar@gmail.com</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section alt" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="kicker">Contact</p>
+        <h2>Talk to us about your venture.</h2>
+      </div>
+      <p>Questions about the platform, a partnership, or applying the analysis to a specific region or business model — send a message and we will reply by email.</p>
+      <div class="contact-lines">
+        <div class="contact-line">
+          <span class="cl-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><b>Email</b><a href="mailto:majmoukawtar@gmail.com">majmoukawtar@gmail.com</a></div>
+        </div>
+        <div class="contact-line">
+          <span class="cl-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <div><b>Location</b><span>Fès, Morocco</span></div>
+        </div>
+        <div class="contact-line">
+          <span class="cl-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <div><b>Market coverage</b><span>Morocco — all 12 regions, 1,503 communes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="card" id="contactForm" novalidate>
+      <h3>Send a message</h3>
+      <p class="card-sub">Fields marked with an asterisk are required.</p>
+      <div class="field-row">
+        <div class="field" id="c-name">
+          <label for="contactName">Your name *</label>
+          <input id="contactName" type="text" autocomplete="name" placeholder="Full name">
+          <p class="err">Please enter your name.</p>
+        </div>
+        <div class="field" id="c-email">
+          <label for="contactEmail">Email address *</label>
+          <input id="contactEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          <p class="err">Please enter a valid email address.</p>
+        </div>
+      </div>
+      <div class="field" id="c-topic">
+        <label for="contactTopic">Topic</label>
+        <select id="contactTopic">
+          <option>Platform question</option>
+          <option>Business idea analysis</option>
+          <option>Partnership</option>
+          <option>Investment</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="c-msg">
+        <label for="contactMsg">Message *</label>
+        <textarea id="contactMsg" placeholder="Tell us about your venture, region, or question…"></textarea>
+        <p class="err">Please write a message of at least 10 characters.</p>
+      </div>
+      <button class="btn btn-navy btn-block" type="submit">Prepare Email</button>
+      <div class="form-ok" id="contactOk" hidden>
+        <b>Your message is ready.</b>
+        <p>This demonstration site has no mail server, so nothing has been sent yet. Open the prepared email in your mail app to send it to majmoukawtar@gmail.com.</p>
+        <a class="btn btn-primary" id="contactMailto" href="mailto:majmoukawtar@gmail.com">Open in Mail App</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Build Smarter Healthcare Ventures.</h2>
+    <p>Transform your ideas into informed, strategic, and sustainable healthcare businesses.</p>
+    <a class="btn btn-white" href="#analyser" style="padding:14px 30px;font-size:1rem">Get Started
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#home" aria-label="MedStrat AI home">
+          <span class="logo-mark" style="background:rgba(255,255,255,.1)" aria-hidden="true">M</span>
+          <span>MedStrat AI<small>Healthcare Strategy</small></span>
+        </a>
+        <p>An AI-powered healthcare business strategy and innovation platform, grounded in real Moroccan open data. Created by Kawtar Majmou, Fès, Morocco.</p>
+      </div>
+      <nav aria-label="Platform links">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#platform">Platform Features</a></li>
+          <li><a href="#dashboard">Market Dashboard</a></li>
+          <li><a href="#analyser">Idea Validation</a></li>
+          <li><a href="#how">How It Works</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button type="button" data-auth="register" style="background:none;border:0;color:inherit;font:inherit;padding:4px 0;min-height:36px;display:inline-flex;align-items:center;cursor:pointer">Create Account</button></li>
+        </ul>
+      </nav>
+      <nav aria-label="Social and contact links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://github.com/kawtarmajmou" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/kawtar-majmou-064786204/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://kawtar-majmou.netlify.app" target="_blank" rel="noopener">Portfolio</a></li>
+          <li><a href="mailto:majmoukawtar@gmail.com">majmoukawtar@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MedStrat AI · Created by Kawtar Majmou</span>
+      <span>Data: HCP RGPH 2024 · data.gov.ma (MSPS) · World Bank / WHO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal-back" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="authTitle">Welcome back</h3>
+        <p class="modal-sub" id="authSub">Sign in to your MedStrat AI workspace.</p>
+      </div>
+      <button class="modal-close" type="button" id="authClose" aria-label="Close sign in dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102A43" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="Account options">
+      <button type="button" id="tabLogin" class="on" role="tab" aria-selected="true">Sign In</button>
+      <button type="button" id="tabRegister" role="tab" aria-selected="false">Create Account</button>
+    </div>
+    <p class="demo-note"><b>Demonstration interface.</b> Accounts exist only in this browser tab for the demo — nothing is sent to a server, stored, or shared. Do not use a real password.</p>
+    <form id="authForm" novalidate>
+      <div class="field" id="a-name" hidden>
+        <label for="authName">Full name</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+        <p class="err">Please enter your name.</p>
+      </div>
+      <div class="field" id="a-email">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <p class="err">Please enter a valid email address.</p>
+      </div>
+      <div class="field" id="a-pass">
+        <label for="authPass">Password <span class="hint">(demo only — 6+ characters)</span></label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••">
+        <p class="err">Password must be at least 6 characters.</p>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign In</button>
+    </form>
+    <div class="auth-ok" id="authOk" hidden>
+      <b id="authOkTitle">Signed in (demonstration)</b>
+      <p id="authOkText"></p>
+      <button class="btn btn-navy" type="button" id="authContinue" style="margin-top:16px">Continue to Idea Analyser</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var REGIONS=[
+ {name:"Casablanca-Settat",score:67.6,per100k:5.6,growth:null,note:"Morocco's largest market with the thinnest public provision in the country (5.6 public facilities per 100,000 people) — private and digital ventures fill a structural gap."},
+ {name:"Rabat-Salé-Kénitra",score:63.3,per100k:6.1,growth:null,note:"Capital region with the second-lowest public provision (6.1 per 100,000). Institutional demand and purchasing power are strong; competition is also densest here."},
+ {name:"Tanger-Tétouan-Al Hoceima",score:62.2,per100k:null,growth:null,note:"Third-ranked market nationally. A large northern population base supports clinic, laboratory and imaging models."},
+ {name:"Fès-Meknès",score:60.6,per100k:null,growth:null,note:"A top-four market anchored by Fès. Strong regional catchment makes it a natural base for specialist and diagnostic services."},
+ {name:"Marrakech-Safi",score:60.1,per100k:null,growth:null,note:"Fifth-ranked market with a major urban centre in Marrakech and a wide rural catchment beyond it."},
+ {name:"Souss-Massa",score:56.4,per100k:null,growth:null,note:"Mid-ranked market centred on Agadir. Tourism and a growing urban population support private provision."},
+ {name:"Oriental",score:51.3,per100k:null,growth:-0.85,note:"The only region whose population shrank between 2014 and 2024 (−0.85%). Ventures here should plan for stable, not growing, demand."},
+ {name:"Béni Mellal-Khénifra",score:50.8,per100k:null,growth:null,note:"A mid-table market where basic and primary-care-adjacent services face less private competition."},
+ {name:"Drâa-Tafilalet",score:48.5,per100k:null,growth:null,note:"A smaller, dispersed market. Telehealth and mobile models fit its geography better than fixed high-capex facilities."},
+ {name:"Dakhla-Oued Ed-Dahab",score:44.2,per100k:null,growth:53.9,note:"The fastest-growing region in Morocco: +53.9% population between 2014 and 2024. Small today, but demand is compounding quickly."},
+ {name:"Laâyoune-Sakia El Hamra",score:44.0,per100k:null,growth:null,note:"A smaller southern market where first-mover private services can establish strong positions."},
+ {name:"Guelmim-Oued Noun",score:30.9,per100k:24.1,growth:null,note:"The lowest opportunity score and the highest public provision (24.1 facilities per 100,000). Private ventures face a well-served public baseline."}
+];
+var PRESETS={
+ lab:{label:"Diagnostic laboratory",investment:2500000,services:1400,price:220,fixed:145000,varCost:85},
+ clinic:{label:"Multispecialty clinic",investment:8000000,services:2800,price:380,fixed:460000,varCost:150},
+ dental:{label:"Dental centre",investment:1200000,services:450,price:400,fixed:85000,varCost:140},
+ physio:{label:"Physiotherapy centre",investment:600000,services:550,price:160,fixed:48000,varCost:40},
+ telehealth:{label:"Telehealth hub",investment:900000,services:1500,price:110,fixed:90000,varCost:38},
+ imaging:{label:"Imaging centre",investment:6500000,services:1000,price:700,fixed:320000,varCost:220}
+};
+function $(id){return document.getElementById(id);}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+function mad(n){return fmt(n)+" MAD";}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function band(score){return score>=60?["Strong","teal"]:score>=50?["Moderate","amber"]:["Emerging","grey"];}
+
+/* Mobile nav */
+var burger=$("burger"),menu=$("mobileMenu");
+burger.addEventListener("click",function(){
+  var open=menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+  burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");});});
+
+/* Dashboard: region list + table */
+var list=$("regionList"),tbody=$("regionTable"),detail=$("regionDetail");
+REGIONS.forEach(function(r,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="region-btn"+(i===0?" sel":"");
+  b.setAttribute("role","option");b.setAttribute("aria-selected",i===0?"true":"false");
+  b.innerHTML='<span class="b-name">'+(i+1)+'. '+esc(r.name)+'</span>'+
+    '<span class="bar-track"><span class="bar-fill'+(i%2?" navy":"")+'" style="display:block;width:'+r.score+'%"></span></span>'+
+    '<span class="b-val">'+r.score.toFixed(1)+'</span>';
+  b.addEventListener("click",function(){selectRegion(i);});
+  list.appendChild(b);
+  var bd=band(r.score);
+  var tr=document.createElement("tr");
+  tr.innerHTML='<td data-label="Rank">'+(i+1)+'</td><td class="strong" data-label="Region">'+esc(r.name)+'</td><td data-label="Opportunity score">'+r.score.toFixed(1)+' / 100</td>'+
+    '<td data-label="Band"><span class="pill '+bd[1]+'">'+bd[0]+'</span></td>'+
+    '<td data-label="Public facilities / 100k">'+(r.per100k===null?"—":r.per100k.toFixed(1))+'</td>'+
+    '<td data-label="Growth 2014–2024">'+(r.growth===null?"—":(r.growth>0?"+":"")+r.growth.toFixed(r.growth%1?2:1)+"%")+'</td>';
+  tbody.appendChild(tr);
+});
+function selectRegion(i){
+  var r=REGIONS[i];
+  list.querySelectorAll(".region-btn").forEach(function(b,j){
+    b.classList.toggle("sel",j===i);
+    b.setAttribute("aria-selected",j===i?"true":"false");
+  });
+  detail.innerHTML='<div class="rd-score">'+r.score.toFixed(1)+'<small>Opportunity /100</small></div>'+
+    '<div><h5>#'+(i+1)+' · '+esc(r.name)+'</h5><p>'+esc(r.note)+'</p></div>';
+}
+selectRegion(0);
+
+/* Dashboard view tabs */
+var titles={overview:"Morocco Healthcare Market Overview",market:"Market Intelligence — Regional Opportunity",
+ supply:"Supply & Competition — Private Infrastructure",insights:"Innovation Insights — Strategic Signals"};
+document.querySelectorAll(".dash-tab[data-view]").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    var view=tab.getAttribute("data-view");
+    document.querySelectorAll(".dash-tab[data-view]").forEach(function(t){
+      var on=t===tab;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on?"true":"false");
+    });
+    $("dashTitle").textContent=titles[view];
+    document.querySelectorAll("[data-panel]").forEach(function(p){
+      p.hidden=!(view==="overview"||p.getAttribute("data-panel")===view);
+    });
+  });
+});
+
+/* Analyser */
+var regionSel=$("region");
+REGIONS.forEach(function(r,i){
+  var o=document.createElement("option");o.value=i;
+  o.textContent=r.name+" — score "+r.score.toFixed(1);
+  regionSel.appendChild(o);
+});
+function loadPreset(key){
+  var p=PRESETS[key];
+  $("investment").value=p.investment;$("services").value=p.services;
+  $("price").value=p.price;$("fixed").value=p.fixed;$("varCost").value=p.varCost;
+}
+$("bizType").addEventListener("change",function(){loadPreset(this.value);clearInvalid();});
+loadPreset("lab");
+
+function setInvalid(id,bad){$(id).classList.toggle("invalid",bad);return !bad;}
+function clearInvalid(){document.querySelectorAll("#ideaForm .field.invalid").forEach(function(f){f.classList.remove("invalid");});}
+function showState(which){
+  ["stateEmpty","stateLoading","stateError","stateResult"].forEach(function(id){$(id).hidden=id!==which;});
+}
+
+$("ideaForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var investment=parseFloat($("investment").value),services=parseFloat($("services").value),
+      price=parseFloat($("price").value),fixed=parseFloat($("fixed").value),varCost=parseFloat($("varCost").value);
+  var ok=true;
+  ok=setInvalid("f-investment",!(investment>0))&&ok;
+  ok=setInvalid("f-services",!(services>0))&&ok;
+  ok=setInvalid("f-varcost",!(varCost>=0))&&ok;
+  ok=setInvalid("f-fixed",!(fixed>=0))&&ok;
+  ok=setInvalid("f-price",!(price>varCost))&&ok;
+  if(!ok){
+    $("errorText").textContent=!(price>varCost)&&price>=0&&varCost>=0
+      ?"The average price per service must be higher than the variable cost per service — otherwise every service loses money and break-even is impossible. Adjust the highlighted fields and run the analysis again."
+      :"Some assumptions are missing or invalid. Review the highlighted fields — investment and monthly services must be above zero — and run the analysis again.";
+    showState("stateError");
+    $("resultZone").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  var btn=$("runBtn");btn.disabled=true;
+  btn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Analyzing…</span>';
+  showState("stateLoading");
+  setTimeout(function(){
+    btn.disabled=false;btn.innerHTML='<span id="runLabel">Run Analysis</span>';
+    renderResult({investment:investment,services:services,price:price,fixed:fixed,varCost:varCost});
+    showState("stateResult");
+  },950);
+});
+
+function renderResult(v){
+  var region=REGIONS[parseInt(regionSel.value,10)];
+  var type=PRESETS[$("bizType").value];
+  var name=$("ideaName").value.trim()||type.label;
+  var revenue=v.services*v.price;
+  var varTotal=v.services*v.varCost;
+  var profit=revenue-varTotal-v.fixed;
+  var margin=revenue>0?profit/revenue*100:0;
+  var contribution=v.price-v.varCost;
+  var breakEven=v.fixed/contribution;
+  var roi=profit*12/v.investment*100;
+  var payback=profit>0?v.investment/profit:null;
+  var headroom=1-breakEven/v.services;
+  var feas=Math.max(0,Math.min(100,
+    Math.max(0,Math.min(margin,30))/30*40+
+    Math.max(0,Math.min(roi,35))/35*35+
+    Math.max(0,Math.min(headroom,0.6))/0.6*25));
+  var combined=region.score*0.55+feas*0.45;
+  var verdict,cls;
+  if(combined>=70){verdict="Strong opportunity";cls="strong";}
+  else if(combined>=58){verdict="Promising — validate assumptions";cls="promising";}
+  else if(combined>=45){verdict="Cautious — improve the model";cls="cautious";}
+  else{verdict="Weak — rework before investing";cls="weak";}
+
+  var recs=[];
+  var rank=REGIONS.indexOf(region)+1;
+  if(rank<=4)recs.push(region.name+" ranks #"+rank+" of 12 regions ("+region.score.toFixed(1)+"/100) — location is working in your favour; focus diligence on site-level competition and referral sources.");
+  else if(rank<=8)recs.push(region.name+" is a mid-ranked market (#"+rank+" of 12, "+region.score.toFixed(1)+"/100). Compare the same model in a top-four region before committing.");
+  else recs.push(region.name+" ranks #"+rank+" of 12 ("+region.score.toFixed(1)+"/100). Only proceed with a clear niche, low fixed costs, or a telehealth-led model that reaches beyond the region.");
+  if(profit<=0)recs.push("At "+fmt(v.services)+" services/month the venture loses "+mad(Math.abs(profit))+" monthly. You need at least "+fmt(Math.ceil(breakEven))+" services/month at the current price just to break even — raise volume, price, or cut fixed costs.");
+  else if(headroom<0.2)recs.push("Break-even is "+fmt(Math.ceil(breakEven))+" services/month, close to your expected "+fmt(v.services)+". A small demand shortfall erases profit — build a volume buffer or negotiate fixed costs down.");
+  else recs.push("Break-even sits at "+fmt(Math.ceil(breakEven))+" services/month against "+fmt(v.services)+" expected — a healthy "+Math.round(headroom*100)+"% cushion above break-even.");
+  if(margin>=15)recs.push("Operating margin of "+margin.toFixed(1)+"% is solid for a healthcare service. Protect it by locking in staffing and consumable costs early.");
+  else if(margin>0)recs.push("Operating margin is thin at "+margin.toFixed(1)+"%. Review pricing and variable costs — a few points of margin change the verdict materially.");
+  if(payback!==null&&payback>60)recs.push("Payback takes about "+Math.round(payback)+" months ("+(payback/12).toFixed(1)+" years). Consider phasing the investment or a smaller first site.");
+  else if(payback!==null)recs.push("Investment payback is roughly "+Math.round(payback)+" months at current assumptions — reasonable if volume estimates are conservative.");
+  recs.push("Replace every illustrative assumption with a local quote (premises, salaries, equipment, consumables) and re-run; the regional score is published data, the rest is only as good as your inputs.");
+
+  function scoreBox(val,label,note,combinedBox){
+    return '<div class="score-box'+(combinedBox?" combined":"")+'"><div class="sc-val">'+val.toFixed(1)+'</div>'+
+      '<div class="sc-lab">'+label+'</div><div class="meter"><i style="width:'+Math.max(0,Math.min(100,val))+'%"></i></div>'+
+      '<div class="sc-note">'+note+'</div></div>';
+  }
+  function fin(label,value,sub,hl){
+    return '<div class="fin'+(hl?" hl":"")+'"><div class="f-lab">'+label+'</div><div class="f-val">'+value+'</div><div class="f-sub">'+sub+'</div></div>';
+  }
+  var check='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+  $("stateResult").innerHTML=
+    '<div class="result-head"><div><h3>'+esc(name)+'</h3><p>'+esc(type.label)+' · '+esc(region.name)+' · demonstration analysis</p></div>'+
+    '<span class="verdict '+cls+'">'+verdict+'</span></div>'+
+    '<div class="score-grid">'+
+      scoreBox(region.score,"Market opportunity","Real regional score · 55% weight",false)+
+      scoreBox(feas,"Business feasibility","From your assumptions · 45% weight",false)+
+      scoreBox(combined,"Combined score","55% market + 45% feasibility",true)+
+    '</div>'+
+    '<div class="fin-grid">'+
+      fin("Monthly revenue",mad(revenue),fmt(v.services)+" services × "+mad(v.price),false)+
+      fin("Operating profit / month",(profit<0?"−":"")+mad(Math.abs(profit)),"Margin "+margin.toFixed(1)+"% of revenue",true)+
+      fin("Break-even volume",fmt(Math.ceil(breakEven))+" / month","Services needed to cover all costs",false)+
+      fin("Annual ROI",roi.toFixed(1)+"%","On "+mad(v.investment)+" invested",false)+
+      fin("Payback period",payback===null?"—":Math.round(payback)+" months",payback===null?"No payback while loss-making":"≈ "+(payback/12).toFixed(1)+" years to recover investment",false)+
+      fin("Monthly costs",mad(v.fixed+varTotal),mad(v.fixed)+" fixed + "+mad(varTotal)+" variable",false)+
+    '</div>'+
+    '<h4>Strategic recommendations</h4><ul class="recs">'+
+      recs.map(function(r){return "<li>"+check+"<span>"+esc(r)+"</span></li>";}).join("")+
+    '</ul>'+
+    '<div class="method"><b>How this was calculated.</b> Market score: published regional composite (HCP RGPH 2024, data.gov.ma MSPS end-2025, World Bank / WHO). '+
+    'Feasibility score: margin (40 pts, capped at 30%), annual ROI (35 pts, capped at 35%) and break-even headroom (25 pts, capped at 60%). '+
+    'Combined = 55% market + 45% feasibility. Financial figures use your editable illustrative assumptions — this is a demonstration model, not genuine AI analysis or investment advice.</div>';
+}
+
+/* Contact form */
+function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);}
+$("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("contactName").value.trim(),email=$("contactEmail").value.trim(),
+      topic=$("contactTopic").value,msg=$("contactMsg").value.trim();
+  var ok=true;
+  ok=setInvalid("c-name",name.length<2)&&ok;
+  ok=setInvalid("c-email",!validEmail(email))&&ok;
+  ok=setInvalid("c-msg",msg.length<10)&&ok;
+  $("contactOk").hidden=true;
+  if(!ok)return;
+  var subject=encodeURIComponent("MedStrat AI — "+topic+" — "+name);
+  var body=encodeURIComponent(msg+"\n\n— "+name+" ("+email+")");
+  $("contactMailto").href="mailto:majmoukawtar@gmail.com?subject="+subject+"&body="+body;
+  $("contactOk").hidden=false;
+  $("contactOk").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+["contactName","contactEmail","contactMsg"].forEach(function(id){
+  $(id).addEventListener("input",function(){this.closest(".field").classList.remove("invalid");});
+});
+
+/* Auth demo */
+var modal=$("authModal"),authMode="login",demoUser=null,lastFocus=null;
+function setAuthMode(mode){
+  authMode=mode;
+  var login=mode==="login";
+  $("tabLogin").classList.toggle("on",login);$("tabRegister").classList.toggle("on",!login);
+  $("tabLogin").setAttribute("aria-selected",login?"true":"false");
+  $("tabRegister").setAttribute("aria-selected",login?"false":"true");
+  $("a-name").hidden=login;
+  $("authTitle").textContent=login?"Welcome back":"Create your account";
+  $("authSub").textContent=login?"Sign in to your MedStrat AI workspace.":"Start validating healthcare ventures with real market data.";
+  $("authSubmit").textContent=login?"Sign In":"Create Account";
+  $("authPass").setAttribute("autocomplete",login?"current-password":"new-password");
+  $("authForm").hidden=false;$("authOk").hidden=true;
+}
+function openAuth(mode){
+  lastFocus=document.activeElement;
+  setAuthMode(mode);modal.classList.add("open");
+  menu.classList.remove("open");
+  burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");
+  setTimeout(function(){$(mode==="login"?"authEmail":"authName").focus();},40);
+}
+function closeAuth(){modal.classList.remove("open");if(lastFocus)lastFocus.focus();}
+document.querySelectorAll("[data-auth]").forEach(function(b){
+  b.addEventListener("click",function(){openAuth(b.getAttribute("data-auth"));});
+});
+$("tabLogin").addEventListener("click",function(){setAuthMode("login");});
+$("tabRegister").addEventListener("click",function(){setAuthMode("register");});
+$("authClose").addEventListener("click",closeAuth);
+modal.addEventListener("click",function(e){if(e.target===modal)closeAuth();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))closeAuth();});
+$("authForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("authName").value.trim(),email=$("authEmail").value.trim(),pass=$("authPass").value;
+  var ok=true;
+  if(authMode==="register")ok=setInvalid("a-name",name.length<2)&&ok;
+  ok=setInvalid("a-email",!validEmail(email))&&ok;
+  ok=setInvalid("a-pass",pass.length<6)&&ok;
+  if(!ok)return;
+  demoUser={name:authMode==="register"?name:email.split("@")[0],email:email};
+  $("authForm").hidden=true;$("authOk").hidden=false;
+  $("authOkTitle").textContent=authMode==="register"?"Account created (demonstration)":"Signed in (demonstration)";
+  $("authOkText").textContent="Welcome, "+demoUser.name+". This demo account exists only in this tab — no credentials were sent or stored. Explore the dashboard and validate your first idea.";
+  $("authPass").value="";
+});
+$("authContinue").addEventListener("click",function(){
+  closeAuth();
+  document.getElementById("analyser").scrollIntoView({behavior:"smooth"});
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+indicator_code,indicator_name,value,year,unit,source,licence,data_status
+SH.XPD.CHEX.GD.ZS,Current health expenditure,6.06,2023,% of GDP,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.XPD.CHEX.PC.CD,Current health expenditure per capita,232.0,2023,current US$,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.XPD.OOPC.CH.ZS,Out-of-pocket share of health expenditure,37.25,2023,%,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.MED.PHYS.ZS,Physicians,0.74,2021,"per 1,000 people",World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.MED.BEDS.ZS,Hospital beds,0.73,2023,"per 1,000 people",World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.MED.NUMW.P3,Nurses and midwives,0.87,2023,"per 1,000 people",World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SH.UHC.SRVS.CV.XD,UHC service coverage index,65.0,2023,index 0-100,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SP.DYN.LE00.IN,Life expectancy at birth,75.5,2024,years,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+SP.POP.GROW,Population growth,0.91,2025,annual %,World Bank WDI (WHO underlying sources),CC BY 4.0,observed
+NY.GDP.PCAP.CD,GDP per capita,4672.0,2025,current US$,World Bank WDI (WHO underlying sources),CC BY 4.0,observed

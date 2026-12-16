@@ -1,0 +1,7 @@
+business_type,initial_investment_mad,monthly_rent_mad,monthly_staff_cost_mad,other_fixed_monthly_mad,avg_price_per_service_mad,variable_cost_per_service_mad,base_services_per_month,staff_fte,rooms,data_status
+Diagnostic laboratory,1800000,28000,95000,32000,320,140,1150,9,4,synthetic_demo_assumption
+Multispecialty clinic,4500000,65000,260000,80000,450,170,1900,18,8,synthetic_demo_assumption
+Dental centre,1200000,22000,70000,20000,550,210,430,6,4,synthetic_demo_assumption
+Physiotherapy centre,650000,15000,48000,12000,220,60,560,5,3,synthetic_demo_assumption
+Telehealth hub,900000,14000,95000,35000,160,55,1600,7,2,synthetic_demo_assumption
+Imaging centre,6000000,55000,180000,95000,950,380,720,11,5,synthetic_demo_assumption

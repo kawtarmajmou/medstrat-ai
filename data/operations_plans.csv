@@ -1,0 +1,6 @@
+staff_fte,rooms,hours_per_day,capacity_services,served_services,utilisation_pct,monthly_fixed_costs_mad,monthly_operating_profit_mad
+7,3,10,1312,1150,87.6,136622.22,70377.78
+6,3,12,1350,1150,85.2,138733.33,68266.67
+8,3,10,1425,1150,80.7,149711.11,57288.89
+7,4,10,1312,1150,87.6,151622.22,55377.78
+6,4,12,1350,1150,85.2,153733.33,53266.67
