@@ -54,10 +54,15 @@ Entrepreneurship · Applied AI
 
 ## Opportunity score (transparent)
 
-Components (min-max normalised real indicators): market size 25% · need 25% ·
-growth 15% · purchasing power 15% · infrastructure 10% · competition gap
-(public facilities/100k) 10%. Inputs are observed; weights are a documented
-judgement. Change them in `src/real_data.py` (`REAL_WEIGHTS`).
+Components (min-max normalised real indicators): market size 25% · healthcare
+need 25% · growth 15% · socioeconomic capacity (proxy) 15% · basic
+infrastructure & living conditions 10% · public healthcare supply gap
+(public facilities/100k; regional private supply is not published) 10%.
+Inputs are observed; weights are a documented judgement, sensitivity-tested
+at ±50%. Change them in `src/real_data.py` (`REAL_WEIGHTS`).
+Healthcare need (60% need + 40% public supply gap) and commercial viability
+(35% market + 30% socioeconomic capacity + 20% growth + 15% living
+conditions) are always reported separately — see `reports/METHODOLOGY.md`.
 
 ## Modules
 

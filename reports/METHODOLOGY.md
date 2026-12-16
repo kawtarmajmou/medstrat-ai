@@ -19,7 +19,7 @@ Component honesty:
 - **Basic infrastructure & living conditions** (water/wastewater access) is
   not healthcare infrastructure and is no longer labelled as such.
 - **Public supply gap** counts public facilities only. Regional private
-  supply is not published by MSPS, so competition analysis is incomplete
+  supply is not published by MSPS, so private-competition analysis is not possible regionally
   and is labelled that way everywhere it appears.
 
 ## Need vs commercial viability

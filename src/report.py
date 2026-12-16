@@ -65,7 +65,7 @@ def strategy_report(business_type: str, region_name: str,
         f"- Population 2024 (HCP census): {int(r.population_2024):,}; "
         f"growth 2014–2024: {r.population_growth_2014_2024_pct:+.2f}%",
         f"- Public facilities per 100k (MSPS 2025): {r.mapped_facilities_per_100k} "
-        "(private supply by region is not published — competition view is incomplete)",
+        "(private supply by region is not published — public-supply view only; private competition cannot be measured regionally)",
         f"- Unemployment {r.unemployment_pct}% and illiteracy {r.illiteracy_pct}% "
         "(socioeconomic-capacity proxy, not measured income)",
         "",
@@ -91,7 +91,7 @@ def strategy_report(business_type: str, region_name: str,
         _md(assumption_provenance()),
         "",
         "## Limitations",
-        "- Regional private-provider distribution is not published; competition is understated.",
+        "- Regional private-provider distribution is not published; private competition cannot be measured regionally.",
         "- Socioeconomic capacity is a proxy (unemployment/illiteracy), not household income.",
         "- Financial inputs are illustrative until replaced with dated local quotes.",
         "- Scores use documented weights; rank ranges above show sensitivity to those weights.",
