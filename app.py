@@ -21,10 +21,11 @@ scored = real_opportunity_scores(regions, facilities)
 businesses = generate_business_assumptions()
 
 st.sidebar.title("MedStrat AI")
-st.sidebar.caption("AI-Powered Healthcare Business Strategy & Innovation Platform")
+st.sidebar.caption("Data-Driven Healthcare Business Intelligence & Strategy Platform")
 page = st.sidebar.radio("Module", [
-    "Executive Overview", "Market Intelligence", "Business Feasibility",
-    "Financial Simulator", "Operational Optimization", "Reports & Export"])
+    "Decision Workflow", "Executive Overview", "Market Intelligence",
+    "Business Feasibility", "Financial Simulator",
+    "Operational Optimization", "Reports & Export"])
 st.sidebar.success("Real market data: HCP census 2024 · data.gov.ma MSPS 2025 · World Bank/WHO")
 st.sidebar.warning("Business prices/costs are illustrative assumptions — edit before deciding.")
 
@@ -32,7 +33,27 @@ business_name = st.sidebar.selectbox("Business model", businesses.business_type)
 business = businesses[businesses.business_type == business_name].iloc[0]
 feas, mc = feasibility(business), monte_carlo(business)
 
-if page == "Executive Overview":
+if page == "Decision Workflow":
+    st.title("Decision Workflow — idea to strategy report")
+    st.caption("1 Idea → 2 Region → 3 Market evidence → 4 Feasibility → "
+               "5 Scenarios → 6 Strategy report. Financial inputs are "
+               "illustrative assumptions; market data is official.")
+    region_name = st.selectbox("Target region", scored.region_name)
+    r = scored[scored.region_name == region_name].iloc[0]
+    c = st.columns(3)
+    c[0].metric("Opportunity score", f"{r.opportunity_score:.1f}/100")
+    c[1].metric("Healthcare need", f"{r.healthcare_need_score:.1f}/100")
+    c[2].metric("Commercial viability", f"{r.commercial_viability_score:.1f}/100")
+    st.info("Need and commercial viability are shown separately: a region can "
+            "need care most yet support a private business least.")
+    if st.button("Generate strategy report"):
+        from src.report import strategy_report
+        report = strategy_report(business_name, region_name)
+        st.markdown(report)
+        st.download_button("Download report (Markdown)", report,
+                           "medstrat_strategy_report.md")
+
+elif page == "Executive Overview":
     st.title("Executive Overview — Morocco (real data)")
     c = st.columns(4)
     c[0].metric("Population 2024 (HCP)", "36,828,330")

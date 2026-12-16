@@ -108,8 +108,9 @@ def _norm(series: pd.Series) -> pd.Series:
 
 # Transparent weights — a judgement, documented and sensitivity-tested.
 REAL_WEIGHTS = {"market_size": 0.25, "need": 0.25, "growth": 0.15,
-                "purchasing_power": 0.15, "infrastructure": 0.10,
-                "competition_gap": 0.10}
+                "socioeconomic_capacity": 0.15,
+                "basic_infrastructure_living_conditions": 0.10,
+                "public_supply_gap": 0.10}
 
 
 def real_opportunity_scores(regions: pd.DataFrame,
@@ -120,10 +121,21 @@ def real_opportunity_scores(regions: pd.DataFrame,
     market_size       log population 2024 (HCP)
     need              vulnerability + disability + dependent-age share (HCP)
     growth            population CAGR 2014-2024 (HCP censuses)
-    purchasing_power  low unemployment + low illiteracy (HCP proxies)
-    infrastructure    running-water + safe-wastewater access (HCP)
-    competition_gap   few mapped facilities per 100k (OSM/data.gov.ma);
-                      dropped and weights renormalised if facilities absent
+    socioeconomic_capacity
+                      low unemployment + low illiteracy (HCP). A PROXY for
+                      ability to pay, not measured income/expenditure.
+    basic_infrastructure_living_conditions
+                      running-water + safe-wastewater access (HCP).
+                      Living conditions, NOT healthcare infrastructure.
+    public_supply_gap few PUBLIC facilities per 100k (data.gov.ma MSPS).
+                      Private supply by region is not published, so this
+                      is not a complete competition measure.
+
+    Also returns two separate lenses, because social need is not the same
+    as commercial opportunity:
+      healthcare_need_score    = 60% need + 40% public supply gap
+      commercial_viability_score = 35% market + 30% socioeconomic capacity
+                                   + 20% growth + 15% living conditions
     """
     df = regions.copy()
     components = {
@@ -131,8 +143,8 @@ def real_opportunity_scores(regions: pd.DataFrame,
         "need": (_norm(df.vulnerability_score_mean) + _norm(df.disability_pct)
                  + _norm(df.dependent_age_share_pct)) / 3,
         "growth": _norm(df.population_cagr_2014_2024_pct),
-        "purchasing_power": (_norm(-df.unemployment_pct) + _norm(-df.illiteracy_pct)) / 2,
-        "infrastructure": (_norm(-df.no_running_water_pct)
+        "socioeconomic_capacity": (_norm(-df.unemployment_pct) + _norm(-df.illiteracy_pct)) / 2,
+        "basic_infrastructure_living_conditions": (_norm(-df.no_running_water_pct)
                            + _norm(-df.unsafe_wastewater_pct)) / 2,
     }
     if facilities is not None and len(facilities):
@@ -140,7 +152,7 @@ def real_opportunity_scores(regions: pd.DataFrame,
         df["mapped_facilities"] = merged["mapped_facilities_total"].fillna(0).astype(int)
         df["mapped_facilities_per_100k"] = (
             df.mapped_facilities / df.population_2024 * 100_000).round(2)
-        components["competition_gap"] = _norm(-df.mapped_facilities_per_100k)
+        components["public_supply_gap"] = _norm(-df.mapped_facilities_per_100k)
     w = dict(REAL_WEIGHTS if weights is None else weights)
     w = {k: v for k, v in w.items() if k in components}
     total = sum(w.values())
@@ -149,8 +161,16 @@ def real_opportunity_scores(regions: pd.DataFrame,
     for k, comp in components.items():
         df[f"component_{k}"] = (100 * comp).round(1)
     df["opportunity_score"] = df.opportunity_score.round(2)
-    df["score_basis"] = ("real_indicators_with_facilities" if "competition_gap" in components
+    df["score_basis"] = ("real_indicators_with_facilities" if "public_supply_gap" in components
                          else "real_indicators_no_facility_layer")
+    gap = components.get("public_supply_gap", components["need"])
+    df["healthcare_need_score"] = (100 * (0.60 * components["need"] + 0.40 * gap)).round(1)
+    df["commercial_viability_score"] = (100 * (
+        0.35 * components["market_size"] + 0.30 * components["socioeconomic_capacity"]
+        + 0.20 * components["growth"]
+        + 0.15 * components["basic_infrastructure_living_conditions"])).round(1)
+    df["need_minus_commercial"] = (df.healthcare_need_score
+                                   - df.commercial_viability_score).round(1)
     return df.sort_values("opportunity_score", ascending=False).reset_index(drop=True)
 
 
@@ -220,3 +240,27 @@ def private_infrastructure_national() -> pd.DataFrame:
     df["source"] = "data.gov.ma MSPS Infrastructures privées 2025 (ODbL)"
     df["data_status"] = "observed_official_national_total"
     return df.reset_index(drop=True)
+
+
+def weight_sensitivity_real(regions: pd.DataFrame,
+                            facilities: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Rank stability when each weight is perturbed ±50% (renormalised).
+
+    Answers the reviewer's question: do regional rankings survive
+    reasonable disagreement about the weights?
+    """
+    base = real_opportunity_scores(regions, facilities)
+    ranks = {"region_name": base.region_name,
+             "rank_base": range(1, len(base) + 1)}
+    out = pd.DataFrame(ranks)
+    for key in REAL_WEIGHTS:
+        for label, factor in (("low", 0.5), ("high", 1.5)):
+            w = dict(REAL_WEIGHTS); w[key] = w[key] * factor
+            scored = real_opportunity_scores(regions, facilities, weights=w)
+            rank_map = {r: i + 1 for i, r in enumerate(scored.region_name)}
+            out[f"rank_{key}_{label}"] = out.region_name.map(rank_map)
+    rank_cols = [c for c in out.columns if c.startswith("rank_")]
+    out["rank_min"] = out[rank_cols].min(axis=1)
+    out["rank_max"] = out[rank_cols].max(axis=1)
+    out["rank_range"] = out.rank_max - out.rank_min
+    return out

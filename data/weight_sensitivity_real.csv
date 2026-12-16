@@ -1,0 +1,13 @@
+region_name,rank_base,rank_market_size_low,rank_market_size_high,rank_need_low,rank_need_high,rank_growth_low,rank_growth_high,rank_socioeconomic_capacity_low,rank_socioeconomic_capacity_high,rank_basic_infrastructure_living_conditions_low,rank_basic_infrastructure_living_conditions_high,rank_public_supply_gap_low,rank_public_supply_gap_high,rank_min,rank_max,rank_range
+Casablanca-Settat,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0
+Rabat-Salé-Kénitra,2,2,2,2,4,2,2,2,2,2,2,2,2,2,4,2
+Tanger-Tétouan-Al Hoceima,3,3,3,3,3,3,3,4,3,3,3,3,3,3,4,1
+Fès-Meknès,4,4,4,6,2,4,4,3,4,4,4,4,4,2,6,4
+Marrakech-Safi,5,5,5,4,5,5,5,5,5,5,5,5,5,4,5,1
+Souss-Massa,6,6,6,5,6,6,6,6,6,6,6,6,6,5,6,1
+Oriental,7,8,7,9,7,7,8,7,7,7,7,7,7,7,9,2
+Béni Mellal-Khénifra,8,9,8,10,8,8,9,8,8,8,8,8,8,8,10,2
+Drâa-Tafilalet,9,11,9,11,9,9,10,9,10,9,9,9,9,9,11,2
+Dakhla-Oued Ed-Dahab,10,7,11,7,11,11,7,11,9,10,11,11,10,7,11,4
+Laâyoune-Sakia El Hamra,11,10,10,8,10,10,11,10,11,11,10,10,11,8,11,3
+Guelmim-Oued Noun,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,0

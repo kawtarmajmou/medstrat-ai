@@ -1,10 +1,13 @@
 # MedStrat AI
 
-**AI-Powered Healthcare Business Strategy & Innovation Platform** — Morocco, real open data.
+**Data-Driven Healthcare Business Intelligence & Strategy Platform** — Morocco, real open data.
 
 MedStrat AI helps healthcare entrepreneurs, investors and organisations explore
 healthcare markets, evaluate business ideas, model financial outcomes and compare
-strategies. Version 0.2 runs on **real public data**:
+strategies. Version 0.3 runs on **real public data** and is positioned honestly: a
+data-driven business intelligence platform using transparent scoring,
+financial modelling and simulation — no trained ML model or LLM is claimed
+(see `reports/METHODOLOGY.md`).
 
 | Layer | Real source | Coverage |
 |---|---|---|
@@ -22,7 +25,7 @@ strategies. Version 0.2 runs on **real public data**:
 **Positioning:** Business Analytics · Digital Transformation · Healthcare Innovation ·
 Entrepreneurship · Applied AI
 
-## Real findings (v0.2)
+## Real findings
 
 - Census check: commune populations sum to exactly **36,828,330**, the official
   HCP RGPH 2024 total.
@@ -37,6 +40,11 @@ Entrepreneurship · Applied AI
   Laâyoune-Sakia El Hamra +22.6%; Oriental is the only shrinking region (−0.85%).
 - Private supply is concentrated in cabinets and pharmacies; only **475 clinics**
   and **859 laboratories** serve 36.8M people nationally.
+- **Need ≠ commercial opportunity:** Oriental scores healthcare need **80.8**
+  but commercial viability only **32.3**; Fès-Meknès need 81.0 vs viability
+  47.5. Both lenses are always reported separately.
+- **Rank stability:** Casablanca-Settat stays #1 under ±50% weight
+  perturbations; Fès-Meknès ranges #2–#6 (`data/weight_sensitivity_real.csv`).
 
 ## Opportunity score (transparent)
 
@@ -80,7 +88,7 @@ come from the official MSPS lists instead of OSM.
 
 Regional private-supply data if MSPS publishes it → NGAP tariff-based pricing
 scenarios (CNOPS, on data.gov.ma) → commune-level site selection →
-LLM consultant grounded in platform calculations.
+grounded AI consultant only if it can cite platform calculations and sources.
 
 ---
 

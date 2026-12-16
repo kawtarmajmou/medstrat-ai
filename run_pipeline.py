@@ -21,7 +21,7 @@ from src.medstrat_core import (feasibility, generate_business_assumptions,
                                sensitivity)
 from src.real_data import (aggregate_regions, load_facilities_datagovma,
                            national_indicators, private_infrastructure_national,
-                           project_population, real_opportunity_scores)
+                           project_population, real_opportunity_scores, weight_sensitivity_real)
 
 ROOT = Path(__file__).parent
 EXAMPLE_BUSINESS = "Diagnostic laboratory"
@@ -123,7 +123,7 @@ border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700}}
 @media(max-width:760px){{aside{{display:none}}main{{padding:16px}}}}
 </style></head><body><div class="layout">
 <aside><div class="logo">MED<span>STRAT</span> AI</div>
-<div class="tag">AI-Powered Healthcare Business Strategy &amp; Innovation Platform</div>{nav_html}
+<div class="tag">Data-Driven Healthcare Business Intelligence &amp; Strategy Platform</div>{nav_html}
 <p class="note" style="margin-top:26px">Morocco · real open data<br>HCP · World Bank/WHO · data.gov.ma</p></aside>
 <main>
 <h1>Executive Overview</h1>
@@ -190,6 +190,7 @@ def main():
     private.to_csv(data / "private_infrastructure_national_2025.csv", index=False)
     regions.to_csv(data / "regions_hcp_rgph2024.csv", index=False)
     scored.to_csv(data / "regional_opportunity_scores_real.csv", index=False)
+    weight_sensitivity_real(regions, facilities).to_csv(data / "weight_sensitivity_real.csv", index=False)
     national.to_csv(data / "national_health_indicators_worldbank.csv", index=False)
     projection.to_csv(data / "population_2030_scenario.csv", index=False)
     businesses.to_csv(data / "business_assumptions_illustrative.csv", index=False)
